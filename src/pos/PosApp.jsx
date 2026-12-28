@@ -31,6 +31,7 @@ export default function PosApp() {
   const [session, setSession] = useState(null)
   const [staff, setStaff] = useState(null)
   const [accessError, setAccessError] = useState('')
+  const [passwordRecovery, setPasswordRecovery] = useState(false)
 
   const [tab, setTab] = useState('cashier')
   const [products, setProducts] = useState([])
@@ -62,7 +63,10 @@ export default function PosApp() {
       setAuthReady(true)
     })
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setPasswordRecovery(true)
+      }
       setSession(nextSession || null)
       setAccessError('')
     })
@@ -252,8 +256,21 @@ export default function PosApp() {
     )
   }
 
-  if (!session || (!staff && !loadingData)) {
-    return <PosLogin accessError={accessError} />
+  if (passwordRecovery || !session || (!staff && !loadingData)) {
+    return (
+      <PosLogin
+        session={session}
+        needsInvite={Boolean(session && !staff && !loadingData)}
+        passwordRecovery={passwordRecovery}
+        accessError={accessError}
+        onJoinedStaff={loadAllData}
+        onSignOut={handleSignOut}
+        onRecoveryDone={() => {
+          setPasswordRecovery(false)
+          loadAllData()
+        }}
+      />
+    )
   }
 
   const lowStockCount = products.filter(

@@ -77,6 +77,49 @@
   flex-direction: column;
   gap: 14px;
 }
+.pos-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--r-sm);
+  background: var(--cream2);
+  border: 2px solid var(--ink);
+  margin-bottom: 16px;
+}
+.pos-auth-tab {
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 800;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  transition: background 0.14s, color 0.14s;
+}
+.pos-auth-tab.active {
+  background: var(--ink);
+  color: var(--gold400);
+}
+.pos-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+}
+.pos-link-btn {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--g700);
+}
+.pos-link-btn:hover {
+  color: var(--red600);
+  text-decoration: underline;
+}
+.pos-login-hint {
+  font-size: 0.86rem;
+  color: var(--txt2);
+  line-height: 1.5;
+}
 .pos-login-footer {
   margin-top: 1.5rem;
   padding-top: 1.1rem;
@@ -384,6 +427,11 @@
   background: var(--gold100);
   color: var(--gold700);
   border: 1.5px solid var(--gold500);
+}
+.pos-alert.success {
+  background: var(--g100);
+  color: var(--g800);
+  border: 1.5px solid var(--g400);
 }
 
 /* ── Cashier Layout ── */

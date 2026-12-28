@@ -11,6 +11,7 @@ export default function SettingsView({ settings, onSaveSettings }) {
     promptpay_id: settings?.promptpay_id || '0617856138',
     promptpay_name: settings?.promptpay_name || 'ร้านค้าซอย 18A',
     receipt_footer: settings?.receipt_footer || 'ขอบคุณที่อุดหนุนครับ/ค่ะ 💚',
+    staff_invite_code: settings?.staff_invite_code || '18A-POS-2569',
   })
   const [saving, setSaving] = useState(false)
   const [previewQr, setPreviewQr] = useState('')
@@ -24,6 +25,7 @@ export default function SettingsView({ settings, onSaveSettings }) {
       promptpay_id: settings.promptpay_id || '',
       promptpay_name: settings.promptpay_name || '',
       receipt_footer: settings.receipt_footer || '',
+      staff_invite_code: settings.staff_invite_code || '',
     })
   }, [settings])
 
@@ -121,6 +123,16 @@ export default function SettingsView({ settings, onSaveSettings }) {
                 type="text"
                 value={form.receipt_footer}
                 onChange={e => setForm(f => ({ ...f, receipt_footer: e.target.value }))}
+              />
+            </label>
+
+            <label className="pos-field span-2">
+              <span>รหัสเชิญร้านสำหรับสมัคร POS (เว้นว่างไว้เพื่อปิดรับสมัคร)</span>
+              <input
+                type="text"
+                value={form.staff_invite_code}
+                onChange={e => setForm(f => ({ ...f, staff_invite_code: e.target.value }))}
+                placeholder="เช่น 18A-POS-2569"
               />
             </label>
           </div>
