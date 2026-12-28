@@ -1,10 +1,11 @@
 import { VEGGIE_LIST, GROW_STEPS } from '../data.js'
 import { useScrollReveal } from '../hooks/useScrollReveal.js'
 import GardenGallery from './GardenGallery.jsx'
+import ProductImage from './ProductImage.jsx'
 import './VeggieSection.css'
 
 function VegCard({ v, delay }) {
-  const { ref, visible } = useScrollReveal(0.08)
+  const { ref, visible } = useScrollReveal(0.01)
   return (
     <div
       ref={ref}
@@ -13,12 +14,15 @@ function VegCard({ v, delay }) {
     >
       <div
         className="veg-thumb"
-        style={{ background: `linear-gradient(135deg,${v.from},${v['to']})` }}
+        style={{ background: `linear-gradient(135deg,${v.from},${v.to})` }}
       >
-        {v.img
-          ? <img src={v.img} alt={v.name} className="veg-img" loading="lazy" />
-          : <span className="veg-emoji">{v.emoji}</span>
-        }
+        <ProductImage
+          src={v.img}
+          alt={v.name}
+          emoji={v.emoji || '🥬'}
+          imgClassName="veg-img"
+          emojiClassName="veg-emoji"
+        />
         <div className={`veg-origin-badge ${v.tag === 'ปลูกเอง' ? 'own' : 'select'}`}>
           {v.tag === 'ปลูกเอง' ? '🏡 ปลูกเอง' : '⭐ คัดเกรด'}
         </div>
@@ -28,6 +32,7 @@ function VegCard({ v, delay }) {
         <div className="veg-name">{v.name}</div>
         <div className="veg-desc">{v.desc}</div>
         <div className="veg-footer">
+          <div className="veg-price">{v.price}</div>
           <div className={`veg-status ${v.inStock ? 'in' : 'out'}`}>
             {v.inStock ? '✅ มีของ' : '❌ หมด'}
           </div>
@@ -37,8 +42,9 @@ function VegCard({ v, delay }) {
   )
 }
 
-
-export default function VeggieSection() {
+export default function VeggieSection({ veggies }) {
+  const list = veggies && veggies.length > 0 ? veggies : VEGGIE_LIST
+  const todayVeggies = list.filter(v => v.inStock).slice(0, 6)
   const { ref: hd1, visible: hv1 } = useScrollReveal()
   const { ref: hd2, visible: hv2 } = useScrollReveal()
   const { ref: gdRef, visible: gdVis } = useScrollReveal()
@@ -83,15 +89,8 @@ export default function VeggieSection() {
               </div>
             </div>
             <ul className="today-list">
-              {[
-                {name:'ผักบุ้ง',  price:'฿10/กำ'},
-                {name:'กะเพรา', price:'฿10/กำ'},
-                {name:'โหระพา', price:'฿10/กำ'},
-                {name:'คะน้า',   price:'฿15/กำ'},
-                {name:'พริกขี้หนู',price:'฿5/กำ'},
-                {name:'ตะไคร้',  price:'฿5/3ต้น'},
-              ].map(item => (
-                <li key={item.name}>
+              {(todayVeggies.length > 0 ? todayVeggies : list.slice(0, 6)).map(item => (
+                <li key={item.id || item.name}>
                   <span className="tl-dot" />
                   <span className="tl-name">{item.name}</span>
                   <span className="tl-price">{item.price}</span>
@@ -106,8 +105,8 @@ export default function VeggieSection() {
 
         {/* ── Veggie Cards ── */}
         <div className="veg-grid">
-          {VEGGIE_LIST.map((v, i) => (
-            <VegCard key={v.name} v={v} delay={i % 4} />
+          {list.map((v, i) => (
+            <VegCard key={v.id || v.name} v={v} delay={i % 4} />
           ))}
         </div>
 
@@ -121,7 +120,7 @@ export default function VeggieSection() {
             </div>
           </div>
           <div className="steps">
-            {GROW_STEPS.map((s, i) => (
+            {GROW_STEPS.map(s => (
               <div className="step-card" key={s.title}>
                 <div className="step-num">{s.step}</div>
                 <div className="step-icon">{s.icon}</div>

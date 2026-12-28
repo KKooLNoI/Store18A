@@ -1,35 +1,40 @@
-import AnnouncementBar from './components/AnnouncementBar.jsx'
-import Navbar from './components/Navbar.jsx'
-import Hero from './components/Hero.jsx'
-import MarqueeTicker from './components/MarqueeTicker.jsx'
-import FeaturesStrip from './components/FeaturesStrip.jsx'
-import WeeklyMenu from './components/WeeklyMenu.jsx'
-import FlashDeal from './components/FlashDeal.jsx'
-import StoreSection from './components/StoreSection.jsx'
-import VeggieSection from './components/VeggieSection.jsx'
-import Testimonials from './components/Testimonials.jsx'
-import Contact from './components/Contact.jsx'
-import Footer from './components/Footer.jsx'
-import FloatingBtn from './components/FloatingBtn.jsx'
+import { lazy, Suspense } from 'react'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import StorefrontPage from './pages/StorefrontPage.jsx'
+
+const PosApp = lazy(() => import('./pos/PosApp.jsx'))
+
+function PosFallback() {
+  return (
+    <div style={{
+      minHeight: '100vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontFamily: "'Prompt', sans-serif",
+      fontWeight: 700,
+      color: '#16301f',
+    }}>
+      กำลังโหลดระบบ POS...
+    </div>
+  )
+}
 
 export default function App() {
   return (
-    <>
-      <AnnouncementBar />
-      <Navbar />
-      <main>
-        <Hero />
-        <MarqueeTicker />
-        <FeaturesStrip />
-        <WeeklyMenu />
-        <FlashDeal />
-        <StoreSection />
-        <VeggieSection />
-        <Testimonials />
-        <Contact />
-      </main>
-      <Footer />
-      <FloatingBtn />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<StorefrontPage />} />
+        <Route
+          path="/pos/*"
+          element={
+            <Suspense fallback={<PosFallback />}>
+              <PosApp />
+            </Suspense>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }

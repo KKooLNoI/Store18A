@@ -70,7 +70,8 @@
 .veg-body{padding:13px 15px 15px}
 .veg-name{font-family:'Prompt',sans-serif;font-weight:800;font-size:.94rem;color:var(--ink);margin-bottom:3px}
 .veg-desc{font-size:.78rem;color:var(--txt2);line-height:1.55;margin-bottom:10px;min-height:2.4em}
-.veg-footer{display:flex;justify-content:space-between;align-items:center}
+.veg-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.veg-price{font-family:'Prompt',sans-serif;font-weight:900;font-size:.94rem;color:var(--red600)}
 .veg-status{font-size:.76rem;font-weight:700}
 .veg-status.in{color:var(--g700)}
 .veg-status.out{color:var(--txt3)}

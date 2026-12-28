@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import './Footer.css'
 
 export default function Footer() {
@@ -18,13 +19,14 @@ export default function Footer() {
             <a href="#store">ร้านของชำ</a>
             <a href="#veggie">สวนยายศรี</a>
             <a href="#contact">ติดต่อเรา</a>
+            <Link to="/pos" className="footer-pos-link">🖥️ ระบบ POS ร้านค้า</Link>
           </div>
         </div>
 
         <div className="footer-divider" />
 
         <div className="footer-bottom">
-          <div className="footer-copy">© 2567 ร้านค้าซอย 18A · ออกแบบด้วยความรักต่อชุมชน 💚</div>
+          <div className="footer-copy">© 2569 ร้านค้าซอย 18A · ออกแบบด้วยความรักต่อชุมชน 💚</div>
           <div className="footer-contact">
             <span>📞 061-785-6138</span>
             <span>⏰ 05:00–19:00 น. ทุกวัน</span>

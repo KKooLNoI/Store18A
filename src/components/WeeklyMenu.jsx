@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { MENU_ITEMS, MENU_DAYS, WEEK_DAYS } from '../data.js'
 import { useScrollReveal } from '../hooks/useScrollReveal.js'
+import ProductImage from './ProductImage.jsx'
 import './WeeklyMenu.css'
 
 function getMenuStatus() {
@@ -15,11 +16,6 @@ function getMenuStatus() {
   return { open: false, daysLeft: null, nextDay: '' }
 }
 
-const DAY_MESSAGES = {
-  open: '🎉 วันนี้เปิดขายเมนูอาหารครบทุกเมนู! สั่งล่วงหน้าทาง LINE ได้เลย',
-  closed: '😊 วันนี้ไม่มีขายเมนูอาหารนะ แต่ยังแวะซื้อของชำ/ผักสดได้ตามปกติ',
-}
-
 function SpicyLevel({ n }) {
   if (!n) return <span className="mi-spicy none">ไม่เผ็ด</span>
   return (
@@ -32,7 +28,7 @@ function SpicyLevel({ n }) {
 }
 
 function MenuCard({ item, delay }) {
-  const { ref, visible } = useScrollReveal(0.08)
+  const { ref, visible } = useScrollReveal(0.01)
   return (
     <div
       ref={ref}
@@ -41,10 +37,13 @@ function MenuCard({ item, delay }) {
     >
       {item.tag && <div className="menu-card-tag sticker">{item.tag}</div>}
       <div className="menu-card-thumb">
-        {item.img
-          ? <img src={item.img} alt={item.name} className="menu-card-img" loading="lazy" />
-          : <span className="menu-card-emoji">{item.emoji}</span>
-        }
+        <ProductImage
+          src={item.img}
+          alt={item.name}
+          emoji={item.emoji || '🍛'}
+          imgClassName="menu-card-img"
+          emojiClassName="menu-card-emoji"
+        />
       </div>
       <div className="menu-card-body">
         <div className="menu-card-top">
@@ -61,7 +60,8 @@ function MenuCard({ item, delay }) {
   )
 }
 
-export default function WeeklyMenu() {
+export default function WeeklyMenu({ items }) {
+  const menuList = items && items.length > 0 ? items : MENU_ITEMS
   const status = useMemo(getMenuStatus, [])
   const today = new Date().getDay()
   const { ref: hdRef, visible: hdVis } = useScrollReveal()
@@ -140,8 +140,8 @@ export default function WeeklyMenu() {
 
         {/* Menu grid */}
         <div className="menu-grid">
-          {MENU_ITEMS.map((item, i) => (
-            <MenuCard key={item.name} item={item} delay={i % 4} />
+          {menuList.map((item, i) => (
+            <MenuCard key={item.id || item.name} item={item} delay={i % 4} />
           ))}
         </div>
 

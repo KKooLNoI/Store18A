@@ -4,13 +4,13 @@ import './Contact.css'
 const INFO_ITEMS = [
   { icon:'📍', title:'ที่อยู่ร้าน',     value:'ดูแผนที่ Google Maps', href:'https://maps.app.goo.gl/bzfEFdMYA8ME1skW8', color:'#dcfce7' },
   { icon:'⏰', title:'เวลาทำการ',        value:'เปิดทุกวัน 05:00 – 19:00 น.', href:null, color:'#fef9c3' },
-  { icon:'📞', title:'โทรศัพท์',         value:'02-924-0301 / 061-785-6138', href:'tel:0619785613', color:'#e0f2fe' },
+  { icon:'📞', title:'โทรศัพท์',         value:'02-924-0301 / 061-785-6138', href:'tel:0617856138', color:'#e0f2fe' },
   { icon:'💳', title:'การชำระเงิน',      value:'เงินสด · พร้อมเพย์ · QR Code', href:null, color:'#f0fdf4' },
 ]
 
 const CTA_LINKS = [
   { icon:'💬', label:'ติดต่อ LINE Official', sub:'ตอบไวทุกวัน', href:'https://lin.ee/xj7q0Ih', highlight:true },
-  { icon:'📞', label:'โทรสั่งซื้อสินค้า', sub:'061-785-6138', href:'tel:0619785613', highlight:false },
+  { icon:'📞', label:'โทรสั่งซื้อสินค้า', sub:'061-785-6138', href:'tel:0617856138', highlight:false },
   { icon:'📦', label:'จัดส่งในหมู่บ้าน', sub:'ฟรี ไม่มีขั้นต่ำ', href:null, badge:'FREE', highlight:false },
 ]
 
@@ -46,7 +46,16 @@ export default function Contact() {
                   <div className="info-body">
                     <div className="info-title">{item.title}</div>
                     {item.href
-                      ? <a href={item.href} className="info-val link" target="_blank" rel="noreferrer">{item.value} →</a>
+                      ? (
+                        <a
+                          href={item.href}
+                          className="info-val link"
+                          target={item.href.startsWith('http') ? '_blank' : undefined}
+                          rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
+                        >
+                          {item.value} →
+                        </a>
+                      )
                       : <div className="info-val">{item.value}</div>
                     }
                   </div>
