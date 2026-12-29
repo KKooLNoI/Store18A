@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { MENU_ITEMS, MENU_DAYS, WEEK_DAYS } from '../data.js'
 import { useScrollReveal } from '../hooks/useScrollReveal.js'
 import ProductImage from './ProductImage.jsx'
+import TiltCard3D from './TiltCard3D.jsx'
 import './WeeklyMenu.css'
 
 function getMenuStatus() {
@@ -32,30 +33,32 @@ function MenuCard({ item, delay }) {
   return (
     <div
       ref={ref}
-      className={`menu-card reveal${visible ? ' visible' : ''}`}
-      style={{ transitionDelay: `${delay * 75}ms` }}
+      className={`reveal${visible ? ' visible' : ''}`}
+      style={{ transitionDelay: `${delay * 75}ms`, display: 'flex' }}
     >
-      {item.tag && <div className="menu-card-tag sticker">{item.tag}</div>}
-      <div className="menu-card-thumb">
-        <ProductImage
-          src={item.img}
-          alt={item.name}
-          emoji={item.emoji || '🍛'}
-          imgClassName="menu-card-img"
-          emojiClassName="menu-card-emoji"
-        />
-      </div>
-      <div className="menu-card-body">
-        <div className="menu-card-top">
-          <div className="menu-card-name">{item.name}</div>
-          <div className="menu-card-price">{item.price}</div>
+      <TiltCard3D className="menu-card" style={{ width: '100%' }} maxTilt={7}>
+        {item.tag && <div className="menu-card-tag sticker">{item.tag}</div>}
+        <div className="menu-card-thumb">
+          <ProductImage
+            src={item.img}
+            alt={item.name}
+            emoji={item.emoji || '🍛'}
+            imgClassName="menu-card-img"
+            emojiClassName="menu-card-emoji"
+          />
         </div>
-        <p className="menu-card-desc">{item.desc}</p>
-        <div className="menu-card-ft">
-          <SpicyLevel n={item.spicy} />
-          <a href="#contact" className="menu-card-order">สั่งเลย →</a>
+        <div className="menu-card-body">
+          <div className="menu-card-top">
+            <div className="menu-card-name">{item.name}</div>
+            <div className="menu-card-price">{item.price}</div>
+          </div>
+          <p className="menu-card-desc">{item.desc}</p>
+          <div className="menu-card-ft">
+            <SpicyLevel n={item.spicy} />
+            <a href="#contact" className="menu-card-order">สั่งเลย →</a>
+          </div>
         </div>
-      </div>
+      </TiltCard3D>
     </div>
   )
 }

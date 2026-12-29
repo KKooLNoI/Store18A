@@ -2,6 +2,7 @@ import { VEGGIE_LIST, GROW_STEPS } from '../data.js'
 import { useScrollReveal } from '../hooks/useScrollReveal.js'
 import GardenGallery from './GardenGallery.jsx'
 import ProductImage from './ProductImage.jsx'
+import TiltCard3D from './TiltCard3D.jsx'
 import './VeggieSection.css'
 
 function VegCard({ v, delay }) {
@@ -9,35 +10,37 @@ function VegCard({ v, delay }) {
   return (
     <div
       ref={ref}
-      className={`veg-card reveal${visible ? ' visible' : ''}`}
-      style={{ transitionDelay: `${delay * 80}ms` }}
+      className={`reveal${visible ? ' visible' : ''}`}
+      style={{ transitionDelay: `${delay * 80}ms`, display: 'flex' }}
     >
-      <div
-        className="veg-thumb"
-        style={{ background: `linear-gradient(135deg,${v.from},${v.to})` }}
-      >
-        <ProductImage
-          src={v.img}
-          alt={v.name}
-          emoji={v.emoji || '🥬'}
-          imgClassName="veg-img"
-          emojiClassName="veg-emoji"
-        />
-        <div className={`veg-origin-badge ${v.tag === 'ปลูกเอง' ? 'own' : 'select'}`}>
-          {v.tag === 'ปลูกเอง' ? '🏡 ปลูกเอง' : '⭐ คัดเกรด'}
+      <TiltCard3D className="veg-card" style={{ width: '100%' }} maxTilt={7}>
+        <div
+          className="veg-thumb"
+          style={{ background: `linear-gradient(135deg,${v.from},${v.to})` }}
+        >
+          <ProductImage
+            src={v.img}
+            alt={v.name}
+            emoji={v.emoji || '🥬'}
+            imgClassName="veg-img"
+            emojiClassName="veg-emoji"
+          />
+          <div className={`veg-origin-badge ${v.tag === 'ปลูกเอง' ? 'own' : 'select'}`}>
+            {v.tag === 'ปลูกเอง' ? '🏡 ปลูกเอง' : '⭐ คัดเกรด'}
+          </div>
+          {v.inStock && <div className="veg-fresh-dot" />}
         </div>
-        {v.inStock && <div className="veg-fresh-dot" />}
-      </div>
-      <div className="veg-body">
-        <div className="veg-name">{v.name}</div>
-        <div className="veg-desc">{v.desc}</div>
-        <div className="veg-footer">
-          <div className="veg-price">{v.price}</div>
-          <div className={`veg-status ${v.inStock ? 'in' : 'out'}`}>
-            {v.inStock ? '✅ มีของ' : '❌ หมด'}
+        <div className="veg-body">
+          <div className="veg-name">{v.name}</div>
+          <div className="veg-desc">{v.desc}</div>
+          <div className="veg-footer">
+            <div className="veg-price">{v.price}</div>
+            <div className={`veg-status ${v.inStock ? 'in' : 'out'}`}>
+              {v.inStock ? '✅ มีของ' : '❌ หมด'}
+            </div>
           </div>
         </div>
-      </div>
+      </TiltCard3D>
     </div>
   )
 }
