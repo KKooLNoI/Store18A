@@ -25,31 +25,12 @@ export const STORE_PRODUCTS = [
 export const VEGGIE_LIST = [
   { emoji:'🥬', img: null,                             name:'ผักบุ้ง',     desc:'เด็ดสดทุกเช้า นุ่มกรอบ ต้มผัดทุกเมนู',      price:'฿10/กำ',   tag:'ปลูกเอง', from:'#dcfce7', to:'#bbf7d0', inStock:true },
   { emoji:'🌿', img: U('1776257217010-1c2e92207f2a'), name:'กะเพรา',     desc:'ใบสด กลิ่นหอม ผัดกะเพราอร่อยทุกครั้ง',       price:'฿10/กำ',   tag:'ปลูกเอง', from:'#d1fae5', to:'#a7f3d0', inStock:true },
-  { emoji:'🌱', img: U('1776257217010-1c2e92207f2a'), name:'โหระพา',     desc:'สมุนไพรไทยแท้ ปลูกเอง ไม่ผ่านสาร',           price:'฿10/กำ',   tag:'ปลูกเอง', from:'#dcfce7', to:'#bbf7d0', inStock:true },
-  { emoji:'🥦', img: null,                             name:'คะน้า',      desc:'อินทรีย์ 100% ใบกรอบ หวานธรรมชาติ',          price:'฿15/กำ',   tag:'ปลูกเอง', from:'#d1fae5', to:'#6ee7b7', inStock:true },
+  { emoji:'🌱', img: U('1776257217010-1c2e92207f2a'), name:'โหระพา',     desc:'สมุนไพรไทยแท้ ปลูกเอง',           price:'฿10/กำ',   tag:'ปลูกเอง', from:'#dcfce7', to:'#bbf7d0', inStock:true },
+  { emoji:'🥦', img: null,                             name:'คะน้า',      desc:'ใบกรอบ หวานธรรมชาติ',          price:'฿15/กำ',   tag:'ปลูกเอง', from:'#d1fae5', to:'#6ee7b7', inStock:true },
   { emoji:'🌶️', img: U('1489841060824-0f3119e26686'), name:'พริกขี้หนู',  desc:'เผ็ดจัด สีสวย เก็บสดทุกวัน',               price:'฿5/กำ',    tag:'ปลูกเอง', from:'#fee2e2', to:'#fca5a5', inStock:true },
   { emoji:'🍅', img: U('1591771999855-b21c9b0081d2'), name:'มะเขือเทศ', desc:'สีแดงสด รสหวานอมเปรี้ยว คัดเกรด A',          price:'฿20/กก.',  tag:'คัดเกรด', from:'#fef2f2', to:'#fecaca', inStock:true },
   { emoji:'🌿', img: U('1776257217010-1c2e92207f2a'), name:'ตะไคร้',     desc:'กลิ่นหอม ต้มยำ แกงเผ็ด ทุกเมนู',            price:'฿5/3ต้น',  tag:'ปลูกเอง', from:'#ecfccb', to:'#d9f99d', inStock:true },
   { emoji:'🌽', img: U('1598178986971-68fc5210483f'), name:'ข้าวโพดหวาน', desc:'หวาน กรอบ ต้มทานหรือย่างไฟ',               price:'฿15/ฝัก',  tag:'คัดเกรด', from:'#fef9c3', to:'#fef08a', inStock:true },
-]
-
-/* รูปสวน */
-export const GARDEN_PHOTOS = [
-  { img:'/picture/IMG_7533.JPG', label:'ผักบุ้งสด เก็บเช้าวันนี้' },
-  { img:'/picture/IMG_7534.JPG', label:'กะเพราหอม' },
-  { img:'/picture/IMG_7535.JPG', label:'ต้นกล้างอกใหม่' },
-  { img:'/picture/IMG_7536.JPG', label:'พริกสีสวย' },
-  { img:'/picture/IMG_7537.JPG', label:'ดอกแคขาว' },
-  { img:'/picture/IMG_7538.JPG', label:'สวนหลังบ้าน' },
-]
-
-export const TESTIMONIALS = [
-  { name:'คุณนิด',    role:'ลูกบ้านในหมู่บ้าน', emoji:'👩', stars:5, color:'#bbf7d0', textColor:'#166534',
-    text:'ซื้อผักที่นี่ทุกวัน สดมาก ไม่มียาฆ่าแมลง ลูกกินได้สบายใจ ราคาก็ถูกกว่าตลาดอีก' },
-  { name:'คุณสมชาย', role:'ลูกบ้านในหมู่บ้าน', emoji:'👨', stars:5, color:'#fde68a', textColor:'#92400e',
-    text:'ร้านค้าซอย 18A ใกล้บ้าน สินค้าครบ ราคาถูก ส่งถึงบ้านด้วย สะดวกมาก ไม่ต้องขับรถออกไปไกล' },
-  { name:'คุณปุ้ย',   role:'ลูกบ้านในหมู่บ้าน', emoji:'👩', stars:5, color:'#bae6fd', textColor:'#075985',
-    text:'ชอบที่มีสอนวิธีปลูกผักด้วย ลองปลูกตามแล้วได้ผลดีมาก ขอบคุณมากเลยค่ะ' },
 ]
 
 export const GROW_STEPS = [
@@ -58,13 +39,6 @@ export const GROW_STEPS = [
   { icon:'💧', step:'03', title:'รดน้ำสม่ำเสมอ',  text:'รดเช้า-เย็น ให้ชุ่มพอดี อย่าให้น้ำขังบริเวณราก' },
   { icon:'☀️', step:'04', title:'แสงแดดเพียงพอ',  text:'ต้องการแสงอย่างน้อย 4–6 ชั่วโมงต่อวัน วางหน้าต่างหรือกลางแจ้ง' },
   { icon:'🌿', step:'05', title:'เก็บเกี่ยว',      text:'ผักบุ้ง 14 วัน · คะน้า 30 วัน · กะเพรา 45 วัน หลังงอก' },
-]
-
-export const FEATURES = [
-  { icon:'🚚', title:'ส่งถึงบ้านฟรี',   desc:'ในหมู่บ้าน ไม่มีขั้นต่ำ',  color:'#dcfce7' },
-  { icon:'🌿', title:'ผักปลอดสาร',       desc:'ปลูกเองที่บ้าน 100%',       color:'#d1fae5' },
-  { icon:'💳', title:'ชำระสะดวก',        desc:'พร้อมเพย์ / QR / เงินสด',   color:'#fef9c3' },
-  { icon:'📱', title:'สั่งทางไลน์',      desc:'ตอบไวทุกวันไม่มีวันหยุด',   color:'#ede9fe' },
 ]
 
 /* วันในสัปดาห์ — index ตรงกับ Date.getDay() (0=อา…6=ส) */

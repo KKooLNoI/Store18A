@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Plex;font-weight:700;src:url(../../node_modules/@fontsource/ibm-plex-sans-thai/files/ibm-plex-sans-thai-thai-700-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Plex;font-weight:700;src:url(../../node_modules/@fontsource/ibm-plex-sans-thai/files/ibm-plex-sans-thai-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2013}
+@font-face{font-family:Marker;src:url(../../node_modules/@fontsource/sriracha/files/sriracha-thai-400-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Marker;src:url(../../node_modules/@fontsource/sriracha/files/sriracha-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2013}
+.strip{position:absolute;left:0;bottom:0;width:100%;height:700px;object-fit:cover}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Plex;font-weight:700;color:#fff;background:#1d3f25}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(#0c2212eb 0,#0c2212cc 34%,#0c221200 58%)}
+h1{position:absolute;left:80px;right:80px;top:250px;font-size:128px;line-height:1.3}
+h1 span{display:block}
+.card{background:#ffe14a;font-family:Marker;font-weight:400;color:#1c3a94;text-align:center;line-height:1.12;padding:34px 60px 30px}
+.card .p{color:#d3201f;line-height:1}
+.stake{position:absolute;left:260px;top:760px;width:560px;transform-origin:50% 100%}
+.stake .card{position:relative;z-index:1;font-size:104px;box-shadow:0 26px 60px #0008}
+.stake .p{font-size:330px}
+.stake i{display:block;width:36px;height:330px;margin:-2px auto 0;background:linear-gradient(90deg,#c79d63,#94703f)}
+#s3{background:#eaf1e6}
+#s3 h1{color:#17251b;top:210px;font-size:112px}
+.wall{position:absolute;left:70px;right:70px;top:420px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.wall .card{font-size:62px;padding:14px 8px 0;height:282px}.wall .p{font-size:132px}
+.wall .u{font-size:44px}
+#s4,#s5{background:#2f5d36}
+.week{position:absolute;left:70px;right:70px;top:690px;display:grid;grid-template-columns:repeat(7,1fr);gap:12px;align-items:end;height:270px}
+.week div{height:190px;display:grid;place-items:center;background:#0003;font-size:64px;color:#cfe0cb}
+.week .on{background:#ffe14a;color:#d3201f;font-family:Marker;font-weight:400;font-size:96px;transform-origin:50% 100%}
+.sub{position:absolute;left:80px;right:80px;font-size:66px;line-height:1.45;color:#e3eee0}
+.chat{position:absolute;left:70px;right:70px;top:700px;display:grid;gap:34px;font-size:60px;line-height:1.45}
+.chat div{padding:32px 46px;border-radius:44px;width:fit-content;max-width:800px}
+.chat .me{justify-self:end;background:#06c755;color:#062b14;transform-origin:100% 100%}
+.chat .shop{background:#fff;color:#17251b;transform-origin:0 100%}
+#s6{background:#ffe14a;color:#17251b;text-align:center}
+#s6 .logo{position:absolute;top:330px;left:0;right:0;font-size:134px;white-space:nowrap}#s6 .logo b{color:#2f6d38}
+#s6 .m{position:absolute;top:570px;left:0;right:0;font-family:Marker;font-weight:400;font-size:100px;line-height:1.35;color:#1c3a94}
+#s6 .m em{font-style:normal;color:#d3201f}
+#s6 .c{position:absolute;top:950px;left:0;right:0;font-size:68px;line-height:1.6}
+</style></head><body>
+<div class="sc" id="s1"><img class="bg" src="../../public/picture/IMG_7533.JPG"><div class="shade"></div><h1><span>เช้านี้</span><span>ยายศรีเก็บ</span><span>อะไรมาขาย</span></h1></div>
+<div class="sc" id="s2"><img class="bg" src="../../public/picture/IMG_7537.JPG"><div class="shade"></div><h1><span>ตัดจากแปลง</span><span>หลังบ้าน</span></h1><div class="stake"></div></div>
+<div class="sc" id="s3"><h1>เลือกได้เลย</h1><div class="wall"></div></div>
+<div class="sc" id="s4"><h1><span>อังคาร พฤหัส</span><span>มีอาหารทำสด</span></h1><div class="week"></div><div class="sub" style="top:1010px">จองไว้ก่อน ของหมดไวนะ</div><img class="strip" src="../../public/picture/IMG_7535.JPG"></div>
+<div class="sc" id="s5"><h1><span>สั่งทาง LINE</span><span>ส่งฟรีในหมู่บ้าน</span></h1><div class="chat"><div class="me">ผักบุ้ง 2 กำ กะเพรา 1 กำ<br>ส่งที่บ้านได้ไหม</div><div class="shop">ได้เลย ส่งฟรีจ้า</div></div><img class="strip" src="../../public/picture/IMG_7533.JPG" style="object-position:50% 25%"></div>
+<div class="sc" id="s6"><div class="logo">ร้านค้าซอย<b>18</b>A</div><div class="m">เปิดทุกวัน <em>05:00–19:00</em><br>ส่งฟรี ไม่มีขั้นต่ำ</div><div class="c">โทร 061-785-6138<br>LINE lin.ee/xj7q0Ih</div><img class="strip" src="../../public/picture/IMG_7537.JPG" style="height:520px;object-position:50% 45%"></div>
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)]
+const T=[0,3,6,10,13,16,20]                       // เวลาเริ่มแต่ละฉาก (วินาที)
+const cl=x=>Math.max(0,Math.min(1,x)), out=x=>1-(1-cl(x))**4
+const back=x=>{x=cl(x);const c=1.5;return 1+(c+1)*(x-1)**3+c*(x-1)**2}
+window.setup=veg=>{
+  const card=v=>`<div class="n">${v.name}</div><div class="p">${v.price}</div><div class="u">บาท / ${v.unit}</div>`
+  $('.stake').innerHTML=`<div class="card">${card(veg[0])}</div><i></i>`
+  $('.wall').innerHTML=veg.slice(0,8).map(v=>`<div class="card">${card(v)}</div>`).join('')
+  $('.week').innerHTML=['จ','อ','พ','พฤ','ศ','ส','อา'].map((d,i)=>`<div class="${i==1||i==3?'on':''}">${d}</div>`).join('')
+}
+const pop=(e,t,r=0)=>{e.style.opacity=t>0?1:0;e.style.transform=`scale(${.6+.4*back(t/.35)}) rotate(${r}deg)`}
+const rise=(e,t)=>{e.style.opacity=cl(t/.2);e.style.transform=`translateY(${60*(1-out(t/.5))}px)`}
+window.seek=t=>{
+  const k=Math.max(0,T.findLastIndex(x=>t>=x)); const n=Math.min(k,5), u=t-T[n]
+  $$('.sc').forEach((s,i)=>s.style.visibility=i==n?'visible':'hidden')
+  const zoom=(q,a,b,d)=>$(q).style.transform=`scale(${a+(b-a)*u/d})`
+  // ฉากแรกให้ข้อความขึ้นตั้งแต่เฟรมแรก เพราะเป็นภาพที่คนตัดสินใจเลื่อนผ่าน
+  if(n==0){zoom('#s1 .bg',1.02,1.16,3)}
+  if(n==1){zoom('#s2 .bg',1.16,1.02,3);$$('#s2 h1 span').forEach((e,i)=>rise(e,u-i*.12))
+    const s=out((u-.5)/.45);const wob=u>.95?Math.sin((u-.95)*16)*4*Math.exp(-(u-.95)*5):0
+    $('.stake').style.opacity=u>.5?1:0;$('.stake').style.transform=`translateY(${-900*(1-s)}px) rotate(${-3+wob}deg)`}
+  if(n==2){rise($('#s3 h1'),u+.3);$$('.wall .card').forEach((e,i)=>pop(e,u-.25-i*.25,[-1.5,1,.8,-1][i%4]))}
+  if(n==3){$$('#s4 h1 span').forEach((e,i)=>rise(e,u-i*.12))
+    $$('.week .on').forEach((e,i)=>{e.style.height=190+75*back((u-.5-i*.5)/.4)*(u>.5+i*.5)+'px';e.style.color=u>.5+i*.5?'#d3201f':'#cfe0cb';e.style.background=u>.5+i*.5?'#ffe14a':'#0003'})
+    rise($('.sub'),u-1.5)}
+  if(n==4){$$('#s5 h1 span').forEach((e,i)=>rise(e,u-i*.12));pop($('.me'),u-.5);pop($('.shop'),u-1.5)}
+  if(n==5){pop($('.logo'),u+.05);rise($('.m'),u-.5);rise($('.c'),u-1)}
+}
+</script></body></html>

@@ -35,7 +35,7 @@ function mapVeggieProduct(row) {
     emoji: row.emoji || '🥬',
     img: row.image_url || null,
     name: row.name,
-    desc: row.description || 'ผักสดเก็บเช้าจากสวนยายศรี ปลอดสารพิษ',
+    desc: row.description || 'ผักสดเก็บเช้าจากสวนยายศรี',
     price: `${formatBaht(row.price)}${unitSuffix}`,
     numericPrice: Number(row.price || 0),
     tag: row.tag || 'ปลูกเอง',
