@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import QRCode from 'qrcode'
-import '@fontsource/ibm-plex-sans-thai/500.css'
-import '@fontsource/ibm-plex-sans-thai/700.css'
-import '@fontsource/ibm-plex-sans-thai-looped/400.css'
-import '@fontsource/ibm-plex-sans-thai-looped/600.css'
-import '@fontsource/sriracha/400.css'
+import '@fontsource/mitr/500.css'
+import '@fontsource/mitr/700.css'
+import '@fontsource/anuphan/400.css'
+import '@fontsource/anuphan/600.css'
 import '../storefront/storefront.css'
 import { GROW_STEPS, MENU_DAYS, WEEK_DAYS } from '../data.js'
 import { useStorefrontCatalog } from '../hooks/useStorefrontCatalog.js'
@@ -15,6 +14,11 @@ import { useBasket } from '../storefront/useBasket.js'
 import Stepper from '../storefront/Stepper.jsx'
 import OrderSheet from '../storefront/OrderSheet.jsx'
 import PromoClip from '../storefront/PromoClip.jsx'
+import Sprite from '../storefront/Sprite.jsx'
+import { modelFor } from '../storefront/modelFor.js'
+import { useScrollMotion } from '../storefront/scrollMotion.js'
+
+const Hero3D = lazy(() => import('../storefront/Hero3D.jsx'))
 
 /* ใช้เฉพาะรูปที่ร้านถ่ายเอง ไม่ใช้รูปสต็อก เพื่อให้ของที่เห็นตรงกับของที่ได้ */
 const ownPhoto = url => (url && !url.includes('images.unsplash.com') ? url : null)
@@ -23,6 +27,7 @@ const toProduct = (kind, fallbackUnit) => item => ({
   key: `${kind}:${item.id ?? item.name}`,
   kind,
   name: item.name,
+  model: kind === 'food' ? 'plate' : modelFor(item.name),
   desc: item.desc,
   img: ownPhoto(item.img),
   spicy: item.spicy ?? 0,
@@ -48,7 +53,7 @@ function LineQr() {
   const [src, setSrc] = useState(null)
   useEffect(() => {
     let alive = true
-    QRCode.toDataURL(SHOP.lineUrl, { width: 320, margin: 1, color: { dark: '#17251b' } })
+    QRCode.toDataURL(SHOP.lineUrl, { width: 320, margin: 1, color: { dark: '#2b0b3a' } })
       .then(url => { if (alive) setSrc(url) })
       .catch(() => {})
     return () => { alive = false }
@@ -74,73 +79,58 @@ export default function StorefrontPage() {
   const products = useMemo(() => [...veg, ...food], [veg, food])
   const basket = useBasket(products)
 
-  // ป้ายที่ปักในรูปใหญ่คือผักบุ้ง เพราะเป็นต้นที่อยู่ในรูปจริง
-  const heroVeg = veg.find(v => v.name.includes('ผักบุ้ง') && v.inStock)
+  const rootRef = useRef(null)
+  useScrollMotion(rootRef)
+
+  // หน้าแรกโชว์ผักที่มีของ ไม่ให้โมเดลซ้ำกัน
+  const heroItems = useMemo(() => {
+    const ready = veg.filter(v => v.inStock)
+    const distinct = ready.filter((v, i) => ready.findIndex(o => o.model === v.model) === i)
+    const order = ['tomato', 'corn', 'chili', 'morningglory', 'kale', 'thaibasil', 'lemongrass', 'basil']
+    return distinct.sort((a, b) => order.indexOf(a.model) - order.indexOf(b.model)).slice(0, 6)
+  }, [veg])
 
   return (
-    <div className={`sf${basket.count ? ' has-basket' : ''}`}>
+    <div className={`sf${basket.count ? ' has-basket' : ''}`} ref={rootRef}>
       <a className="sf-skip" href="#veggie">ข้ามไปที่รายการผัก</a>
       <header className="sf-top">
-        <div className="sf-in">
-          <a href="#home" className="sf-wordmark"><Wordmark /></a>
-          <nav aria-label="เมนูหลัก">
-            <a href="#veggie">ผักวันนี้</a>
-            <a href="#menu">อาหาร อ. พฤ.</a>
-            <a href="#clip">ดูสวน</a>
-            <a href="#contact">มาที่ร้าน</a>
-          </nav>
-          <a className="sf-top-line" href={SHOP.lineUrl} target="_blank" rel="noreferrer">ทัก LINE</a>
-        </div>
+        <a href="#home" className="sf-wordmark"><Wordmark /></a>
+        <nav aria-label="เมนูหลัก">
+          <a href="#veggie">ผัก</a>
+          <a href="#menu">ของกิน</a>
+          <a href="#clip">คลิป</a>
+          <a href="#contact">แวะร้าน</a>
+        </nav>
+        <a className="sf-btn line small" href={SHOP.lineUrl} target="_blank" rel="noreferrer">ทัก LINE</a>
       </header>
 
       <main>
         <section className="sf-hero" id="home">
           <div className="sf-hero-copy">
-            <p className={`sf-open${status.open ? '' : ' closed'}`}>{status.text}</p>
-            <h1><span>ผักสวนยายศรี</span> <span>เก็บเช้า</span> <span>ส่งถึงบ้าน</span></h1>
-            <p className="sf-lead">
-              ปลูกเองหลังบ้านในซอย 18A ไม่ใช้ยาฆ่าแมลง เลือกของแล้วส่งออเดอร์ทาง LINE ส่งฟรีในหมู่บ้าน ไม่มีขั้นต่ำ
-            </p>
+            <h1><span>จิ้มผัก</span> <span>ลงตะกร้า</span></h1>
+            <p className="sf-lead"><span>ผักสวนยายศรี เก็บเช้า</span> <span>ไม่ใช้ยาฆ่าแมลง</span> <span>ส่งฟรีในหมู่บ้าน</span></p>
             <div className="sf-row">
-              <a className="sf-btn sign" href="#veggie">เลือกผักวันนี้</a>
-              <a className="sf-btn onleaf" href={telHref(SHOP.phone)}>โทร {SHOP.phone}</a>
+              <a className="sf-btn pink" href="#veggie">ดูผักทั้งหมด</a>
+              <span className={`sf-open${status.open ? '' : ' closed'}`}>{status.text}</span>
             </div>
           </div>
-          <div className="sf-hero-photo">
-            <img src="/garden/pots.webp" srcSet="/garden/pots-sm.webp 560w, /garden/pots.webp 1000w"
-              sizes="(max-width: 860px) 100vw, 55vw" width="1000" height="1333" fetchPriority="high"
-              alt="กระถางผักบุ้งและผักสวนครัวเรียงบนชั้นหลังบ้านยายศรี" />
-            {heroVeg && (
-              <button type="button" className="sf-stake" onClick={() => basket.change(heroVeg, 1)}
-                aria-label={`ใส่ตะกร้า ${heroVeg.name} ${baht(heroVeg.price)} บาท`}>
-                <span className="sf-stake-card">
-                  <span className="n">{heroVeg.name}</span>
-                  <span className="p">{baht(heroVeg.price)}</span>
-                  <span className="u">บาท / {heroVeg.unit}</span>
-                </span>
-                <span className="sf-stake-tap">
-                  {basket.qtyOf(heroVeg.key) ? `ในตะกร้า ${basket.qtyOf(heroVeg.key)}` : 'แตะเพื่อใส่ตะกร้า'}
-                </span>
-              </button>
-            )}
-          </div>
+          <Suspense fallback={null}>
+            <Hero3D items={heroItems} lines={basket.lines} onPick={p => basket.change(p, 1)} />
+          </Suspense>
         </section>
 
         <section className="sf-veg" id="veggie" aria-labelledby="veg-title">
           <div className="sf-in">
             <div className="sf-hd">
-              <h2 id="veg-title">ผักวันนี้</h2>
-              <p>สั่งช่วงเย็น รับผักเช้าวันถัดไป</p>
+              <h2 id="veg-title">ผักวันนี้ สดจัด</h2>
+              <p>สั่งเย็นนี้ ได้ของพรุ่งนี้เช้า</p>
             </div>
-            <ul className="sf-signs">
+            <ul className="sf-cards">
               {veg.map(v => (
                 <li key={v.key} className={v.inStock ? '' : 'out'}>
-                  <div className="sf-sign">
-                    {v.img && <img src={v.img} alt="" loading="lazy" />}
-                    <h3>{v.name}</h3>
-                    <p className="p">{baht(v.price)}</p>
-                    <p className="u">บาท / {v.unit}</p>
-                  </div>
+                  {v.img ? <img className="sf-photo" src={v.img} alt="" loading="lazy" /> : <Sprite id={v.model} />}
+                  <h3>{v.name}</h3>
+                  <p className="p"><b>{baht(v.price)}</b> บาท / {v.unit}</p>
                   <Stepper product={v} qty={basket.qtyOf(v.key)} change={basket.change} />
                 </li>
               ))}
@@ -151,7 +141,8 @@ export default function StorefrontPage() {
         <section className="sf-food" id="menu" aria-labelledby="food-title">
           <div className="sf-in">
             <div className="sf-food-hd">
-              <h2 id="food-title">อังคารกับพฤหัส มีอาหารทำสด</h2>
+              <Sprite id="plate" className="big" />
+              <h2 id="food-title">อังคาร พฤหัส มีของกินร้อนๆ</h2>
               <ol className="sf-week" aria-label="วันที่ขายอาหาร">
                 {WEEK_DAYS.map(w => (
                   <li key={w.d} className={`${MENU_DAYS.includes(w.d) ? 'on' : ''}${w.d === now.day ? ' today' : ''}`}
@@ -182,11 +173,11 @@ export default function StorefrontPage() {
 
         <section className="sf-garden" aria-labelledby="garden-title">
           <div className="sf-in">
-            <h2 id="garden-title">สวนหลังบ้านของยายศรี</h2>
+            <h2 id="garden-title">สวนจริง ไม่จกตา</h2>
             <div className="sf-photos">
-              <figure><img src="/garden/bed2.webp" width="900" height="943" loading="lazy" alt="แปลงผักบุ้งขึ้นเต็มแปลง" /><figcaption>แปลงผักบุ้ง</figcaption></figure>
-              <figure><img src="/garden/chaplu.webp" width="900" height="1071" loading="lazy" alt="ต้นชะพลูใบเขียวมันในกระถาง" /><figcaption>ชะพลู</figcaption></figure>
-              <figure><img src="/garden/bed.webp" width="900" height="771" loading="lazy" alt="แปลงผักริมขวดน้ำพลาสติกที่เอามาทำขอบแปลง" /><figcaption>ขอบแปลงทำจากขวดน้ำเก่า</figcaption></figure>
+              <figure data-tilt=""><img src="/garden/bed2.webp" width="900" height="943" loading="lazy" alt="แปลงผักบุ้งขึ้นเต็มแปลง" /><figcaption>แปลงผักบุ้ง</figcaption></figure>
+              <figure data-tilt=""><img src="/garden/chaplu.webp" width="900" height="1071" loading="lazy" alt="ต้นชะพลูใบเขียวมันในกระถาง" /><figcaption>ชะพลู</figcaption></figure>
+              <figure data-tilt=""><img src="/garden/bed.webp" width="900" height="771" loading="lazy" alt="แปลงผักริมขวดน้ำพลาสติกที่เอามาทำขอบแปลง" /><figcaption>ขอบแปลงทำจากขวดน้ำเก่า</figcaption></figure>
             </div>
             <details className="sf-grow">
               <summary>อยากปลูกเองบ้าง ดูวิธีของเรา</summary>
@@ -200,7 +191,7 @@ export default function StorefrontPage() {
         <section className="sf-visit" id="contact" aria-labelledby="visit-title">
           <div className="sf-in">
             <div>
-              <h2 id="visit-title">มาที่ร้าน หรือให้เราไปส่ง</h2>
+              <h2 id="visit-title">แวะมาก็ได้ ให้ไปส่งก็ดี</h2>
               <dl>
                 <div><dt>เวลาเปิด</dt><dd>ทุกวัน 05:00–19:00 น.</dd></div>
                 <div><dt>โทร</dt><dd><a href={telHref(SHOP.phone)}>{SHOP.phone}</a><br /><a href={telHref(SHOP.phone2)}>{SHOP.phone2}</a></dd></div>
@@ -208,7 +199,7 @@ export default function StorefrontPage() {
                 <div><dt>จ่ายเงิน</dt><dd>เงินสด พร้อมเพย์ หรือสแกน QR</dd></div>
               </dl>
               <div className="sf-row">
-                <a className="sf-btn leaf" href={SHOP.mapUrl} target="_blank" rel="noreferrer">นำทางด้วย Google Maps</a>
+                <a className="sf-btn dark" href={SHOP.mapUrl} target="_blank" rel="noreferrer">นำทางด้วย Google Maps</a>
                 <a className="sf-btn line" href={SHOP.lineUrl} target="_blank" rel="noreferrer">ทัก LINE ร้าน</a>
               </div>
             </div>
@@ -229,7 +220,7 @@ export default function StorefrontPage() {
         <button type="button" className="sf-bar" onClick={() => setSheet(true)}>
           <span>ตะกร้า {basket.count} ชิ้น</span>
           <strong>{baht(basket.total)} บาท</strong>
-          <span className="go">ดูและสั่งซื้อ</span>
+          <span className="go">สั่งเลย</span>
         </button>
       )}
       <OrderSheet open={sheet} onClose={() => setSheet(false)} basket={basket} foodDay={foodDay} />

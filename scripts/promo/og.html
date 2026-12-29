@@ -1,14 +1,23 @@
 <!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
-@font-face{font-family:Plex;src:url(../../node_modules/@fontsource/ibm-plex-sans-thai/files/ibm-plex-sans-thai-thai-700-normal.woff2);unicode-range:U+0E01-0E5B}
-@font-face{font-family:Plex;src:url(../../node_modules/@fontsource/ibm-plex-sans-thai/files/ibm-plex-sans-thai-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2013}
-@font-face{font-family:Marker;src:url(../../node_modules/@fontsource/sriracha/files/sriracha-thai-400-normal.woff2);unicode-range:U+0E01-0E5B}
-@font-face{font-family:Marker;src:url(../../node_modules/@fontsource/sriracha/files/sriracha-latin-400-normal.woff2);unicode-range:U+0000-00FF}
-*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;background:#1d3f25;color:#fff;font-family:Plex;position:relative}
-img{position:absolute;right:0;top:0;width:560px;height:630px;object-fit:cover;object-position:50% 30%}
-.l{position:absolute;left:64px;top:60px;font-size:40px}.l b{color:#8fd39a}
-h1{position:absolute;left:64px;top:165px;font-size:84px;line-height:1.3;font-weight:400}
-p{position:absolute;left:64px;top:528px;font-size:32px;color:#dbe8d8}
-.c{position:absolute;right:150px;top:170px;background:#ffe14a;font-family:Marker;color:#1c3a94;text-align:center;padding:22px 34px;transform:rotate(-3deg);font-size:46px;line-height:1.25;box-shadow:0 14px 34px #0007}
-.c b{display:block;color:#d3201f;font-weight:400;font-size:70px}
-</style></head><body><img src="../../public/picture/IMG_7533.JPG"><div class="l">ร้านค้าซอย<b>18</b>A</div>
-<h1>ผักสวนยายศรี<br>เก็บเช้า<br>ส่งถึงบ้าน</h1><p>เปิดทุกวัน 05:00–19:00 น.</p><div class="c">ในหมู่บ้าน<b>ส่งฟรี</b>ไม่มีขั้นต่ำ</div></body></html>
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;background:#c3a6ff;color:#2b0b3a;font-family:Mitr;font-weight:700;position:relative}
+canvas{position:absolute;right:0;top:0;width:600px;height:630px}
+.l{position:absolute;left:64px;top:48px;font-size:40px}.l b{color:#c2185f}
+h1{position:absolute;left:64px;top:125px;font-size:124px;line-height:1.24;text-shadow:0 2px 0 #ff4fa3,0 4px 0 #ff4fa3,0 6px 0 #ff4fa3,0 8px 0 #ff4fa3,0 10px 0 #ff4fa3,0 12px 0 #ff4fa3}
+p{position:absolute;left:64px;top:484px;background:#fff;border-radius:26px;padding:12px 28px 16px;font-size:38px;font-weight:500;box-shadow:0 9px 0 #9574dd}
+</style></head><body><canvas id="c"></canvas><div class="l">ร้านค้าซอย<b>18</b>A</div>
+<h1>จิ้มผัก<br>ลงตะกร้า</h1><p>ผักสด ส่งฟรีในหมู่บ้าน</p>
+<script type="module">
+import '@fontsource/mitr/500.css'
+import '@fontsource/mitr/700.css'
+import { createModel, createBasket } from '/src/three/models.js'
+import { createStage } from '/src/three/stage.js'
+import { Group } from 'three'
+const st = createStage(document.querySelector('#c'), { preserve: true, fov: 26 })
+st.renderer.setSize(600, 630, false); st.camera.aspect = 600 / 630; st.camera.position.set(0, 1.6, 9.6); st.camera.lookAt(0, .75, 0); st.camera.updateProjectionMatrix()
+const b = new Group(); b.add(createBasket())
+;[['tomato', -.5, .75, .35], ['corn', .1, 1.0, -.3], ['chili', .62, .85, .3], ['kale', -.6, 1.1, -.35], ['thaibasil', .7, 1.05, -.4], ['lemongrass', .0, .7, .5]].forEach(([id, x, y, z], i) => {
+  const g = createModel(id); g.scale.setScalar(.66); g.position.set(x, y, z); g.rotation.set(.1, i, -x * .5); b.add(g) })
+b.rotation.y = .35; st.scene.add(b); st.renderer.render(st.scene, st.camera)
+await Promise.all(['500 20px Mitr', '700 20px Mitr'].map(f => document.fonts.load(f, 'กA1')))
+window.ready = true
+</script></body></html>

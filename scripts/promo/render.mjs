@@ -1,21 +1,14 @@
 // สร้างคลิปโปรโมท public/promo/store18a.mp4 และรูปพรีวิวตอนแชร์ public/og.jpg
 // ราคาผักอ่านจาก src/data.js เปลี่ยนราคาแล้วรันใหม่ได้:  node scripts/promo/render.mjs
 // ต้องมี ffmpeg และ playwright (ไม่ได้ใส่ใน package.json เพราะเว็บไม่ต้องใช้)
-import { createRequire } from 'node:module'
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
-import { VEGGIE_LIST } from '../../src/data.js'
-import { splitPrice } from '../../src/storefront/price.js'
+import { join } from 'node:path'
+import { openPages } from './browser.mjs'
 
-const { chromium } = createRequire(import.meta.url)('playwright')
-const here = dirname(fileURLToPath(import.meta.url))
-const outDir = join(here, '../../public/promo')
 const tmp = mkdtempSync(join(tmpdir(), 'promo-'))
 const FPS = 30, SECONDS = 20, WORKERS = 4, frames = FPS * SECONDS
-const veg = VEGGIE_LIST.map(v => ({ name: v.name, ...splitPrice(v, 'ชิ้น') }))
 
 /* เพลงประกอบสังเคราะห์เอง ไม่ติดลิขสิทธิ์: 120 bpm คอร์ด C–Am–F–G */
 function music() {
@@ -57,37 +50,32 @@ function music() {
   return wav
 }
 
-const browser = await chromium.launch()
+const { page, close, root } = await openPages('promo.html')
+const outDir = join(root, 'public/promo')
 try {
-  const open = async () => {
-    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } })
-    await page.goto(pathToFileURL(join(here, 'promo.html')).href)
-    await page.evaluate(async v => {
-      window.setup(v)
-      await Promise.all(['700 20px Plex', '20px Marker'].map(f => document.fonts.load(f, 'กA1')))
-      await Promise.all([...document.images].map(i => i.decode()))
-    }, veg)
-    return page
-  }
+  const og = await page({ width: 1200, height: 630 }, 'og.html')
+  await og.screenshot({ path: join(root, 'public/og.jpg'), type: 'jpeg', quality: 88 })
+  // PREVIEW=<โฟลเดอร์> เรนเดอร์แค่วินาทีละเฟรมไว้ดูก่อน
+  const list = process.env.PREVIEW
+    ? Array.from({ length: SECONDS }, (_, i) => i * FPS + 24)
+    : Array.from({ length: frames }, (_, i) => i)
+  const shots = process.env.PREVIEW ?? tmp
   await Promise.all(Array.from({ length: WORKERS }, async (_, w) => {
-    const page = await open()
-    for (let f = w; f < frames; f += WORKERS) {
-      await page.evaluate(t => window.seek(t), f / FPS)
-      await page.screenshot({ path: join(tmp, `${String(f).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 92 })
+    const p = await page({ width: 1080, height: 1920 })
+    for (let i = w; i < list.length; i += WORKERS) {
+      await p.evaluate(t => window.seek(t), list[i] / FPS)
+      await p.screenshot({ path: join(shots, `${String(list[i]).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 92 })
     }
   }))
-  const og = await browser.newPage({ viewport: { width: 1200, height: 630 } })
-  await og.goto(pathToFileURL(join(here, 'og.html')).href, { waitUntil: 'networkidle' })
-  await og.evaluate(() => document.fonts.ready)
-  await og.screenshot({ path: join(here, '../../public/og.jpg'), type: 'jpeg', quality: 85 })
+  if (process.env.PREVIEW) process.exit(0)
   writeFileSync(join(tmp, 'music.wav'), music())
   const ff = (...a) => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...a], { stdio: 'inherit' })
   ff('-framerate', String(FPS), '-i', join(tmp, '%04d.jpg'), '-i', join(tmp, 'music.wav'),
     '-vf', 'scale=out_range=tv:out_color_matrix=bt709,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
     '-c:v', 'libx264', '-crf', '25', '-preset', 'medium', '-c:a', 'aac', '-b:a', '128k', '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '44100',
     '-shortest', '-movflags', '+faststart', join(outDir, 'store18a.mp4'))
-  ff('-i', join(tmp, '0080.jpg'), '-vf', 'scale=720:-1', '-q:v', '5', join(outDir, 'store18a-poster.jpg'))
+  ff('-i', join(tmp, '0036.jpg'), '-vf', 'scale=720:-1', '-q:v', '5', join(outDir, 'store18a-poster.jpg'))
 } finally {
-  await browser.close()
+  await close()
   rmSync(tmp, { recursive: true, force: true })
 }
