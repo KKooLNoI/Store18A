@@ -2,17 +2,17 @@ import './Hero.css'
 
 const QUICK_ITEMS = [
   { emoji:'🍛', label:'เมนูอาหาร', badge:'อ. / พฤ.' },
+  { emoji:'🍲', label:'ต้มยำกุ้ง', badge:'อ. / พฤ.' },
   { emoji:'🥬', label:'ผักบุ้ง',  badge:'ปลูกเอง' },
   { emoji:'🌿', label:'กะเพรา',  badge:'อินทรีย์' },
-  { emoji:'🍚', label:'ข้าวสาร',  badge:'ขายดี' },
-  { emoji:'🥚', label:'ไข่ไก่',   badge:'สด' },
-  { emoji:'🌶️', label:'พริก',    badge:'สด' },
+  { emoji:'🥦', label:'คะน้า',   badge:'เก็บเช้า' },
+  { emoji:'🌶️', label:'พริกขี้หนู', badge:'สดทุกวัน' },
 ]
 
 const STATS = [
-  { num:'500+', label:'รายการสินค้า' },
-  { num:'10 ปี', label:'ให้บริการ' },
-  { num:'100%', label:'ผักอินทรีย์' },
+  { num:'อ. / พฤ.', label:'เมนูอาหารทำสด' },
+  { num:'100%', label:'ผักอินทรีย์ปลูกเอง' },
+  { num:'ฟรี', label:'ส่งถึงบ้านในหมู่บ้าน' },
 ]
 
 export default function Hero() {
@@ -30,25 +30,25 @@ export default function Hero() {
         <div className="hero-copy">
           <div className="hero-pill">
             <span className="hero-pill-dot" />
-            <span>เปิดทุกวัน 05:00 – 19:00 น.</span>
+            <span>เปิดทุกวัน 05:00 – 19:00 น. · เมนูอาหาร อ. &amp; พฤ.</span>
           </div>
 
           <h1 className="hero-h1">
-            <span className="hero-h1-line1">ร้านของชำ &amp;</span>
+            <span className="hero-h1-line1">สวนผักสด &amp;</span>
             <span className="hero-h1-line2">
-              <span className="hero-accent">สวนผักสด</span>
+              <span className="hero-accent">อาหารทำสด อ.-พฤ.</span>
             </span>
             <span className="hero-h1-line3">ใกล้บ้านคุณ</span>
           </h1>
 
           <p className="hero-lead">
-            สินค้าอุปโภคบริโภคครบครัน ราคาย่อมเยา<br />
-            ผักสดปลูกเอง ไม่ใช้ยาฆ่าแมลง เก็บเช้าขายเช้า
+            ผักสดปลูกเองจากสวนยายศรี ไม่ใช้ยาฆ่าแมลง เก็บเช้าขายเช้า<br />
+            พร้อมเมนูอาหารปรุงสดใหม่เฉพาะวันอังคารและวันพฤหัสบดี
           </p>
 
           <div className="hero-actions">
             <a href="#menu" className="btn btn-solid">🍛 ดูเมนูอาหาร อ.-พฤ.</a>
-            <a href="#store" className="btn btn-ghost">🛒 ดูสินค้าทั้งหมด</a>
+            <a href="#veggie" className="btn btn-ghost">🥬 ดูผักสดสวนยายศรี</a>
           </div>
 
           <div className="hero-stats">

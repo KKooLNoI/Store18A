@@ -15,9 +15,8 @@ export default function Footer() {
           </div>
           <div className="footer-links">
             <a href="#home">หน้าแรก</a>
-            <a href="#menu">เมนูอาหาร</a>
-            <a href="#store">ร้านของชำ</a>
-            <a href="#veggie">สวนยายศรี</a>
+            <a href="#menu">เมนู อ.-พฤ.</a>
+            <a href="#veggie">ผักสวนยายศรี</a>
             <a href="#contact">ติดต่อเรา</a>
             <Link to="/pos" className="footer-pos-link">🖥️ ระบบ POS ร้านค้า</Link>
           </div>

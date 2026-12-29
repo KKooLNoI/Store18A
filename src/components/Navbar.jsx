@@ -3,9 +3,8 @@ import './Navbar.css'
 
 const LINKS = [
   { href:'#home',    label:'หน้าแรก' },
-  { href:'#menu',    label:'🍛 เมนูอาหาร' },
-  { href:'#store',   label:'ร้านของชำ' },
-  { href:'#veggie',  label:'สวนยายศรี' },
+  { href:'#menu',    label:'🍛 เมนู อ.-พฤ.' },
+  { href:'#veggie',  label:'🥬 ผักสวนยายศรี' },
   { href:'#contact', label:'📱 ติดต่อเรา', cta:true },
 ]
 
@@ -17,7 +16,7 @@ export default function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24)
-      const ids = ['home','menu','store','veggie','contact']
+      const ids = ['home','menu','veggie','contact']
       let cur = 'home'
       ids.forEach(id => {
         const el = document.getElementById(id)

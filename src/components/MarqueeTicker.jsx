@@ -1,21 +1,20 @@
 import './MarqueeTicker.css'
 
 const ITEMS = [
-  { emoji:'🍚', label:'ข้าวสารหอมมะลิ' },
-  { emoji:'🥚', label:'ไข่ไก่สด' },
-  { emoji:'🥬', label:'ผักบุ้ง' },
-  { emoji:'🌿', label:'กะเพรา' },
-  { emoji:'🌶️', label:'พริกขี้หนู' },
-  { emoji:'🍜', label:'มาม่า' },
-  { emoji:'🧃', label:'น้ำส้ม UHT' },
-  { emoji:'🥛', label:'นมสด' },
-  { emoji:'🧂', label:'น้ำปลา' },
-  { emoji:'🫙', label:'ซีอิ๊วขาว' },
-  { emoji:'🍅', label:'มะเขือเทศ' },
+  { emoji:'🍛', label:'ข้าวกะเพราหมูสับไข่ดาว' },
+  { emoji:'🍲', label:'ต้มยำกุ้งน้ำข้น' },
+  { emoji:'🥬', label:'ผักบุ้งสด' },
+  { emoji:'🌿', label:'กะเพราสวน' },
+  { emoji:'🌱', label:'โหระพาปลอดสาร' },
+  { emoji:'🍗', label:'แกงเขียวหวานไก่' },
+  { emoji:'🥦', label:'คะน้าอินทรีย์' },
+  { emoji:'🌶️', label:'พริกขี้หนูสด' },
+  { emoji:'🍜', label:'ผัดไทยกุ้งสด' },
+  { emoji:'🥗', label:'ส้มตำไทยรสแซ่บ' },
+  { emoji:'🍅', label:'มะเขือเทศคัดเกรด' },
   { emoji:'🌽', label:'ข้าวโพดหวาน' },
-  { emoji:'🥦', label:'คะน้า' },
-  { emoji:'🍭', label:'ลูกอม' },
-  { emoji:'🧴', label:'น้ำยาล้างจาน' },
+  { emoji:'🍢', label:'ข้าวเหนียวหมูปิ้ง' },
+  { emoji:'🌿', label:'ตะไคร้หอม' },
 ]
 
 export default function MarqueeTicker() {

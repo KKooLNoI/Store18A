@@ -80,16 +80,16 @@ export function useStorefrontCatalog() {
         .select('id, name, price, stock, category, section, unit, emoji, description, tag, color, spicy, image_url, is_active, show_on_storefront')
         .eq('is_active', true)
         .eq('show_on_storefront', true)
+        .in('section', ['veggie', 'menu'])
         .order('id', { ascending: true })
 
       if (cancelled || error || !data || data.length === 0) return
 
-      const storeRows = data.filter(r => (r.section || 'store') === 'store')
       const veggieRows = data.filter(r => r.section === 'veggie')
       const menuRows = data.filter(r => r.section === 'menu')
 
       setCatalog({
-        storeProducts: storeRows.length > 0 ? storeRows.map(mapStoreProduct) : STORE_PRODUCTS.map(p => ({ ...p, inStock: true })),
+        storeProducts: [],
         veggieList: veggieRows.length > 0 ? veggieRows.map(mapVeggieProduct) : VEGGIE_LIST,
         menuItems: menuRows.length > 0 ? menuRows.map(mapMenuProduct) : MENU_ITEMS,
         isLive: true,

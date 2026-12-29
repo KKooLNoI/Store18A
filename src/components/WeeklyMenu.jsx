@@ -134,7 +134,7 @@ export default function WeeklyMenu({ items }) {
         <div className="day-picker-msg">
           {pickedIsMenuDay
             ? <span className="ok">🎉 วัน{pickedInfo.full} มีขายเมนูอาหารครบทุกเมนู!</span>
-            : <span className="no">😊 วัน{pickedInfo.full} ไม่มีขายเมนูอาหาร แวะซื้อของชำ/ผักสดได้ตามปกติ</span>
+            : <span className="no">😊 วัน{pickedInfo.full} ไม่มีขายเมนูอาหาร แวะซื้อผักสดจากสวนยายศรีได้ตามปกติ</span>
           }
         </div>
 
