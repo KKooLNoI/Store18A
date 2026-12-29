@@ -9,7 +9,7 @@ export async function openPages(file) {
   const root = fileURLToPath(new URL('../..', import.meta.url)).replace(/\/$/, '')
   const server = await createServer({ root, server: { port: 5199 }, logLevel: 'error' })
   await server.listen()
-  const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] })
+  const browser = await chromium.launch()
   return {
     root,
     async page(viewport, name = file) {

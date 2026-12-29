@@ -1,23 +1,21 @@
-<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
-*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;background:#c3a6ff;color:#2b0b3a;font-family:Mitr;font-weight:700;position:relative}
-canvas{position:absolute;right:0;top:0;width:600px;height:630px}
-.l{position:absolute;left:64px;top:48px;font-size:40px}.l b{color:#c2185f}
-h1{position:absolute;left:64px;top:125px;font-size:124px;line-height:1.24;text-shadow:0 2px 0 #ff4fa3,0 4px 0 #ff4fa3,0 6px 0 #ff4fa3,0 8px 0 #ff4fa3,0 10px 0 #ff4fa3,0 12px 0 #ff4fa3}
-p{position:absolute;left:64px;top:484px;background:#fff;border-radius:26px;padding:12px 28px 16px;font-size:38px;font-weight:500;box-shadow:0 9px 0 #9574dd}
-</style></head><body><canvas id="c"></canvas><div class="l">ร้านค้าซอย<b>18</b>A</div>
-<h1>จิ้มผัก<br>ลงตะกร้า</h1><p>ผักสด ส่งฟรีในหมู่บ้าน</p>
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:#aee0ff;color:#12331f;font-family:K2D;font-weight:800}
+h1{position:absolute;left:0;right:0;top:36px;text-align:center;font-size:118px;line-height:1.2;letter-spacing:-.02em}
+p{position:absolute;left:0;right:0;top:184px;text-align:center;font-size:42px;font-weight:600}
+#soil{position:absolute;inset:520px 0 0;background:#5b3a26}
+#gang{position:absolute;left:20px;right:20px;top:296px;display:grid;grid-template-columns:repeat(6,1fr)}
+#gang svg{display:block;width:112%;margin-left:-6%;overflow:visible}
+</style></head><body>
+<h1>ผักสดยายศรี ส่งถึงบ้าน</h1><p>ร้านค้าซอย 18A ส่งฟรีในหมู่บ้าน</p>
+<div id="soil"></div><div id="gang"></div>
 <script type="module">
-import '@fontsource/mitr/500.css'
-import '@fontsource/mitr/700.css'
-import { createModel, createBasket } from '/src/three/models.js'
-import { createStage } from '/src/three/stage.js'
-import { Group } from 'three'
-const st = createStage(document.querySelector('#c'), { preserve: true, fov: 26 })
-st.renderer.setSize(600, 630, false); st.camera.aspect = 600 / 630; st.camera.position.set(0, 1.6, 9.6); st.camera.lookAt(0, .75, 0); st.camera.updateProjectionMatrix()
-const b = new Group(); b.add(createBasket())
-;[['tomato', -.5, .75, .35], ['corn', .1, 1.0, -.3], ['chili', .62, .85, .3], ['kale', -.6, 1.1, -.35], ['thaibasil', .7, 1.05, -.4], ['lemongrass', .0, .7, .5]].forEach(([id, x, y, z], i) => {
-  const g = createModel(id); g.scale.setScalar(.66); g.position.set(x, y, z); g.rotation.set(.1, i, -x * .5); b.add(g) })
-b.rotation.y = .35; st.scene.add(b); st.renderer.render(st.scene, st.camera)
-await Promise.all(['500 20px Mitr', '700 20px Mitr'].map(f => document.fonts.load(f, 'กA1')))
+import '@fontsource/k2d/600.css'
+import '@fontsource/k2d/800.css'
+import { veggieSvg } from '/src/storefront/veggies.js'
+document.querySelector('#gang').innerHTML = ['tomato', 'morningglory', 'chili', 'kale', 'corn', 'thaibasil'].map(veggieSvg).join('')
+await Promise.all(['600', '800'].map(w => document.fonts.load(w + ' 20px K2D', 'กA1')))
 window.ready = true
 </script></body></html>
