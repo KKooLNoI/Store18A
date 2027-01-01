@@ -13,6 +13,7 @@ import { artFor } from '../storefront/goods.js'
 import { PHOTO_CREDITS, photoFor } from '../storefront/photos.js'
 import ProductCard, { Art, Picture } from '../storefront/ProductCard.jsx'
 import ProductDialog from '../storefront/ProductDialog.jsx'
+import { Featured, Garden, Recipes } from '../storefront/Extras.jsx'
 import PromoClip from '../storefront/PromoClip.jsx'
 
 /* ลำดับรูป: รูปที่ร้านใส่ใน POS > รูปถ่ายใน photos.js > ภาพวาด */
@@ -133,6 +134,8 @@ export default function StorefrontPage() {
                 </div>
               </section>
 
+              <Featured veg={inCat(VEG)} onOpen={setOpenKey} />
+
               <section id="cats" aria-labelledby="cats-title">
                 <h2 id="cats-title">เลือกดูตามหมวด</h2>
                 <ul className="sf-icons">
@@ -158,6 +161,9 @@ export default function StorefrontPage() {
                   </section>
                 ) : null
               })}
+
+              <Garden />
+              <Recipes veg={inCat(VEG)} />
             </div>
           </>
         ) : (
