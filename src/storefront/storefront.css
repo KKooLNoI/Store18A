@@ -69,7 +69,7 @@
 .sf-hd{display:flex;justify-content:space-between;align-items:center}
 .sf-hd .sf-text{color:var(--green);white-space:nowrap}
 .sf .sf-rail{display:grid;grid-auto-flow:column;grid-auto-columns:200px;gap:14px;margin:10px -24px 0;padding:2px 24px 12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:24px;scrollbar-width:thin;scrollbar-color:#b6c3ba transparent}
-.sf-rail .sf-card{scroll-snap-align:start}
+.sf-rail .sf-card{position:relative;scroll-snap-align:start}
 .sf .sf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:22px 14px;margin-top:14px}
 .sf-card .pic{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#eef2f0}
 .sf-card .pic.veg{background:#e6f3e1}.sf-card .pic.food{background:#fff0d8}
@@ -77,8 +77,6 @@
 .sf-card .art.ph{width:100%;height:100%;margin:0}
 .sf-icons .ic.ph{padding:0;overflow:hidden}
 .sf-card .art{width:76%;height:76%}
-.sf .sf-card .price{color:var(--red);margin-top:8px;line-height:1.4}
-.sf-card .price b{font-weight:600;font-size:1.35rem}
 .sf-card .unit{color:var(--soft);font-size:.9375rem;line-height:1.45}
 .sf-card.out .art,.sf-card.out img{filter:grayscale(1);opacity:.45}
 .sf-tabs{position:sticky;top:72px;z-index:4;background:#fff;border-bottom:1px solid var(--edge)}
@@ -88,6 +86,30 @@
 .sf-tabs button[aria-pressed=true]{color:var(--green);font-weight:500;border-color:var(--green)}
 .sf-tabs button:focus-visible{outline-offset:-4px}
 .sf .sf-list{min-height:60vh;padding-top:22px;padding-bottom:48px}
+.sf-card .name{margin-top:8px}
+.sf .sf-hit{display:block;width:100%;min-height:44px;text-align:left}
+.sf .sf-hit::after{content:"";position:absolute;inset:0;border-radius:14px}
+.sf .sf-hit:focus-visible{outline:0}.sf-hit:focus-visible::after{outline:3px solid var(--ink);outline-offset:-3px}
+.sf-card .pic>*{transition:transform .25s}
+.sf-card:hover .pic>*{transform:scale(1.05)}
+
+/* pop-up สินค้า */
+.sf-pop{border:0;padding:0;margin:auto;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:20px;background:#fff;color:var(--ink)}
+.sf-pop::backdrop{background:#0b1a1099}
+.sf-pop .in{position:relative;display:grid;gap:8px;padding:20px}
+.sf-pop .x{position:absolute;z-index:1;right:10px;top:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid var(--edge)}
+.sf-pop .stage{--x:0;--y:0;perspective:800px;touch-action:none;padding:16px 24px 8px}
+.sf-pop .tile{position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:18px;background:#eef2f0;transform-style:preserve-3d;transform:rotateY(calc(var(--x) * 44deg)) rotateX(calc(var(--y) * -44deg));transition:transform .12s;box-shadow:0 22px 36px -18px #1d2b2280}
+.sf-pop .tile.veg{background:#e6f3e1}.sf-pop .tile.food{background:#fff0d8}
+.sf-pop .art{display:block;width:84%;height:84%;transform:translateZ(46px)}
+.sf-pop .art.ph{width:100%;height:100%;transform:translateZ(24px)}
+.sf-pop .art.ph img{border-radius:18px;pointer-events:none}
+.sf-pop .art svg{display:block;width:100%;height:100%}
+.sf-pop .hint,.sf-pop .meta{color:var(--soft);font-size:.9375rem}
+.sf-pop .hint{text-align:center}
+.sf-pop .sf-row{margin-top:8px}
+.sf-pop .sf-btn{flex:1;gap:8px;white-space:nowrap}
+
 .sf-none{padding:20px 0}.sf-none p{margin-bottom:16px}
 
 /* วิธีสั่งซื้อ คลิป ท้ายเว็บ */
@@ -146,3 +168,7 @@
   .sf-dock [aria-current]{color:var(--green);font-weight:500}
 }
 @media (prefers-reduced-motion:no-preference){html:has(.sf){scroll-behavior:smooth}}
+@media (prefers-reduced-motion:no-preference){.sf-pop[open]{animation:sf-in .25s ease-out}.sf-pop[open] .tile{animation:sf-spin .8s ease-out}}
+@media (prefers-reduced-motion:reduce){.sf-pop .tile{transform:none}.sf-pop .hint{display:none}.sf-card:hover .pic>*{transform:none}}
+@keyframes sf-in{from{opacity:0;transform:translateY(24px)}}
+@keyframes sf-spin{from{transform:rotateY(-70deg) scale(.85)}}

@@ -1,5 +1,5 @@
 // สร้างคลิปโปรโมท public/promo/store18a.mp4 และรูปพรีวิวตอนแชร์ public/og.jpg
-// ราคาผักอ่านจาก src/data.js เปลี่ยนราคาแล้วรันใหม่ได้:  node scripts/promo/render.mjs
+// รายชื่อผักอ่านจาก src/data.js เปลี่ยนแล้วรันใหม่ได้:  node scripts/promo/render.mjs
 // ต้องมี ffmpeg และ playwright (ไม่ได้ใส่ใน package.json เพราะเว็บไม่ต้องใช้)
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
