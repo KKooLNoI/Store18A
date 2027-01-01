@@ -1,12 +1,9 @@
-/* ข้อมูลร้าน + ตัวช่วยเรื่องวันเวลาและออเดอร์ */
+/* ข้อมูลร้าน + ตัวช่วยเรื่องวันเวลา */
 import { MENU_DAYS, WEEK_DAYS } from '../data.js'
 
 export const SHOP = {
   name: 'ร้านค้าซอย 18A',
   lineUrl: 'https://lin.ee/xj7q0Ih',
-  // ใส่ LINE Official Account ID (เช่น '@abc1234') แล้วข้อความออเดอร์จะถูกกรอกในแชตให้เลย
-  // ถ้าเว้นว่าง เว็บจะคัดลอกออเดอร์ให้ลูกค้าไปวางในแชตเอง
-  lineOaId: '',
   phone: '061-785-6138',
   phone2: '02-924-0301',
   mapUrl: 'https://maps.app.goo.gl/bzfEFdMYA8ME1skW8',
@@ -43,29 +40,6 @@ export function nextFoodDay({ day, hour }) {
 }
 
 export const baht = n => n.toLocaleString('th-TH', { maximumFractionDigits: 2 })
-
-export function orderMessage({ lines, total, foodDay, name, address, note }) {
-  const row = l => `- ${l.name} x${l.qty} (${l.unit}) = ${baht(l.price * l.qty)} บาท`
-  const veg = lines.filter(l => l.kind === 'veg')
-  const food = lines.filter(l => l.kind === 'food')
-  const store = lines.filter(l => l.kind === 'store')
-  return [
-    'สวัสดีค่ะ/ครับ ขอสั่งของจากเว็บร้านค้าซอย 18A',
-    veg.length ? `\nผักสด\n${veg.map(row).join('\n')}` : '',
-    food.length ? `\nอาหาร (รับวัน${foodDay?.full ?? 'อังคาร/พฤหัสบดี'})\n${food.map(row).join('\n')}` : '',
-    store.length ? `\nของชำ\n${store.map(row).join('\n')}` : '',
-    `\nรวม ${baht(total)} บาท`,
-    name && `ชื่อ: ${name}`,
-    address && `ส่งที่: ${address}`,
-    note && `หมายเหตุ: ${note}`,
-  ].filter(Boolean).join('\n')
-}
-
-export function lineOrderUrl(message) {
-  return SHOP.lineOaId
-    ? `https://line.me/R/oaMessage/${encodeURIComponent(SHOP.lineOaId)}/?${encodeURIComponent(message)}`
-    : SHOP.lineUrl
-}
 
 export async function copyText(text) {
   try {
