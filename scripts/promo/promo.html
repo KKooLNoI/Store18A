@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:K2D;font-weight:800;color:#12331f}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+h1{position:absolute;left:40px;right:40px;top:220px;text-align:center;font-size:170px;line-height:1.2;letter-spacing:-.02em}
+h1 span{display:block}
+.v{position:absolute;left:0;top:0;transform-origin:50% 95%}
+.v svg{display:block;width:100%;overflow:visible}
+.soil{position:absolute;inset:1500px 0 0;background:#5b3a26}
+.bot{position:absolute;inset:1590px 0 0;display:flex;gap:12px;padding:0 6px}
+.bot i{flex:1;border-radius:60px 60px 0 0;background:linear-gradient(90deg,#d9f1ff 18%,#fff 18% 30%,#d9f1ff 30%);border-top:16px solid #88c4e8}
+.photo{position:absolute;left:0;top:640px;width:1080px;height:1280px;object-fit:cover;object-position:50% 40%}
+.say{position:absolute;z-index:2;left:50%;top:230px;width:max-content;max-width:960px;background:#fff;border-radius:60px;padding:30px 56px;font-size:84px;line-height:1.3;transform-origin:50% 120%}
+.say::after{content:"";position:absolute;left:50%;top:99%;border:solid transparent;border-width:54px 40px 0 10px;border-top-color:#fff}
+.price{position:absolute;left:0;right:0;top:1330px;text-align:center;font-size:104px;line-height:1.2}
+.price b{display:block;font-size:220px;line-height:1.1}.price small{font-size:80px;font-weight:600}
+.week{position:absolute;left:60px;right:60px;top:660px;display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
+.week div{height:122px;border-radius:50%;display:grid;place-items:center;font-size:54px;font-weight:600;border:5px solid #12331f55}
+.week .on{background:#12331f;color:#fff;border-color:#12331f}
+.chat{position:absolute;left:150px;right:70px;top:650px;background:#cdf3b5;border-radius:60px 8px 60px 60px;padding:50px 60px;font-size:68px;font-weight:600;line-height:1.6}
+.chat div{display:flex;justify-content:space-between}
+.chat .t{border-top:6px solid #12331f;margin-top:18px;padding-top:12px;font-weight:800;font-size:84px}
+.end{position:absolute;left:0;right:0;text-align:center;font-weight:600}
+.end b{font-weight:800}
+</style></head><body>
+<div class="sc" style="background:#aee0ff"><h1><span>ผักสดยายศรี</span><span>ส่งถึงบ้าน</span></h1><div class="soil"></div><div class="g"></div><div class="bot"></div></div>
+<div class="sc" style="background:#fff"><h1 style="font-size:150px"><span>ปลูกจริง</span><span>หลังบ้านยาย</span></h1><img class="photo" src="/public/picture/IMG_7537.JPG"><div class="g"></div></div>
+<div class="sc"><div class="say"></div><div class="g"></div><div class="price"></div></div>
+<div class="sc" style="background:#ffd23b"><h1 style="font-size:140px"><span>อังคารกับพฤหัส</span><span>ยายเข้าครัว</span></h1><div class="week"></div><div class="g"></div></div>
+<div class="sc" style="background:#aee0ff"><h1 style="font-size:142px"><span>สั่งทาง LINE</span><span>ส่งฟรีในหมู่บ้าน</span></h1><div class="chat"></div><div class="soil" style="top:1730px"></div><div class="g"></div></div>
+<div class="sc" style="background:#aee0ff"><h1 style="font-size:138px;top:180px">ร้านค้าซอย 18A</h1>
+  <div class="end" style="top:400px;font-size:80px">เปิดทุกวัน <b>05:00–19:00</b></div>
+  <div class="end" style="top:560px;font-size:76px;line-height:1.55">LINE <b>lin.ee/xj7q0Ih</b><br>โทร <b>061-785-6138</b></div>
+  <div class="soil"></div><div class="g"></div><div class="bot"></div></div>
+<script type="module">
+import '@fontsource/k2d/600.css'
+import '@fontsource/k2d/800.css'
+import { VEGGIE_LIST } from '/src/data.js'
+import { splitPrice } from '/src/storefront/price.js'
+import { castFor, veggieSvg } from '/src/storefront/veggies.js'
+
+const sc = [...document.querySelectorAll('.sc')], q = (n, s) => sc[n].querySelector(s)
+const T = [0, 3, 5.5, 11.5, 14, 17]                 // เวลาเริ่มแต่ละฉาก (วินาที)
+const cl = x => Math.max(0, Math.min(1, x))
+const back = x => { x = cl(x); return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2 }
+const veg = VEGGIE_LIST.map(v => ({ name: v.name, ...castFor(v.name), ...splitPrice(v, 'ชิ้น') }))
+const pick = ['tomato', 'morningglory', 'chili', 'corn'].map(id => veg.find(v => v.id === id)).filter(Boolean)
+const PICK_BG = ['#ffd23b', '#aee0ff', '#cdf3b5', '#ff9d8f'], EACH = 6 / pick.length
+
+document.querySelectorAll('.bot').forEach(b => { b.innerHTML = '<i></i>'.repeat(9) })
+const cast = (n, ids, w) => ids.map(id => {
+  const e = document.createElement('div')
+  e.className = 'v'; e.style.width = w + 'px'; e.innerHTML = veggieSvg(id)
+  q(n, '.g').append(e)
+  return e
+})
+/* cx = กลางตัว, base = เท้า, hop = ความสูงที่ลอย, sq = ยืดหด, r = เอียง */
+const put = (e, cx, base, { hop = 0, sq = 1, r = 0, s = 1 } = {}) => {
+  const w = parseFloat(e.style.width), h = w * 226 / 212
+  e.style.transform = `translate(${cx - w / 2}px,${base - h - hop}px) rotate(${r}deg) scale(${s * (2 - sq)},${s * sq})`
+}
+/* กระโดดตามจังหวะเพลง 120 bpm */
+const bounce = (t, i, high = 60) => {
+  const p = (t * 2 + i * .5) % 1, a = Math.sin(Math.PI * p)
+  return { hop: a * high, sq: 1 + .06 * a - .12 * Math.max(0, 1 - p * 7), r: Math.sin(t * Math.PI * 2 + i) * 4 }
+}
+const pop = (e, t, base = '') => { e.style.opacity = t > 0 ? 1 : 0; e.style.transform = `${base} scale(${.6 + .4 * back(t / .4)})` }
+
+const front = cast(0, ['kale', 'corn', 'thaibasil', 'tomato', 'morningglory', 'chili'], 430)
+const SPOT = [[190, 1290], [540, 1240], [890, 1290], [200, 1600], [540, 1640], [890, 1600]]
+const visit = cast(1, ['morningglory', 'basil'], 460)
+const heroes = cast(2, pick.map(p => p.id), 750)
+const [egg] = cast(3, ['egg'], 900)
+const mail = cast(4, ['tomato', 'corn', 'morningglory'], 330)
+const bye = cast(5, ['kale', 'tomato', 'morningglory', 'chili', 'corn'], 390)
+q(3, '.week').innerHTML = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'].map((d, i) => `<div class="${i === 1 || i === 3 ? 'on' : ''}">${d}</div>`).join('')
+const order = ['tomato', 'corn', 'morningglory'].map(id => veg.find(v => v.id === id)).filter(Boolean)
+q(4, '.chat').innerHTML = '<p>ขอสั่ง</p>' + order.map(o => `<div><span>${o.name}</span><span>${o.price} บาท</span></div>`).join('') +
+  `<div class="t"><span>รวม</span><span>${order.reduce((a, o) => a + o.price, 0)} บาท</span></div>`
+
+window.seek = t => {
+  const n = T.findLastIndex(x => t >= x), u = t - T[n]
+  sc.forEach((s, i) => { s.style.visibility = i === n ? 'visible' : 'hidden' })
+  if (n === 0) front.forEach((e, i) => { const b = bounce(t, i); put(e, SPOT[i][0], SPOT[i][1], b) })
+  if (n === 1) {
+    sc[1].querySelectorAll('h1 span').forEach((e, i) => pop(e, u + .2 - i * .15))
+    q(1, '.photo').style.transform = `scale(${1.02 + u * .03})`
+    visit.forEach((e, i) => { const k = back((u - .4 - i * .35) / .45); put(e, (i ? 1080 + 260 : -260) + (i ? -1 : 1) * 520 * k, 1870, bounce(t, i, 40)) })
+  }
+  if (n === 2) {
+    const i = Math.min(pick.length - 1, Math.floor(u / EACH)), w = u - i * EACH, v = pick[i]
+    sc[2].style.background = PICK_BG[i]
+    heroes.forEach((e, k) => { e.style.display = k === i ? '' : 'none' })
+    const inn = back((w + .06) / .4), b = bounce(t, 0, 50)
+    put(heroes[i], 540, 1300 + (1 - inn) * 900, { ...b, sq: b.sq })
+    q(2, '.say').textContent = v.quip ?? v.name
+    pop(q(2, '.say'), w - .3, 'translateX(-50%)')
+    q(2, '.price').innerHTML = `${v.name}<b>${v.price}<small> บาท/${v.unit}</small></b>`
+    pop(q(2, '.price'), w - .12)
+  }
+  if (n === 3) {
+    sc[3].querySelectorAll('h1 span').forEach((e, i) => pop(e, u + .2 - i * .15))
+    put(egg, 540, 1800, { ...bounce(t, 0, 70), s: Math.max(.01, back((u + .1) / .4)) })
+    sc[3].querySelectorAll('.week .on').forEach((e, i) => { const k = back((u - .7 - i * .25) / .3) * (u > .7 + i * .25); e.style.transform = `scale(${1 + .28 * k})` })
+  }
+  if (n === 4) {
+    pop(q(4, '.chat'), u + .15)
+    ;[...q(4, '.chat').children].forEach((e, i) => { e.style.opacity = u > i * .35 ? 1 : 0 })
+    mail.forEach((e, i) => put(e, 200 + i * 340, 1800, { ...bounce(t, i, 50), s: Math.max(.01, back((u - .35 * (i + 1)) / .35)) }))
+  }
+  if (n === 5) bye.forEach((e, i) => put(e, [330, 180, 540, 900, 750][i], [1340, 1610, 1650, 1610, 1340][i], bounce(t, i, u > 2.4 ? 0 : 50)))
+}
+await Promise.all(['600', '800'].map(w => document.fonts.load(w + ' 20px K2D', 'กA1')))
+await Promise.all([...document.images].map(i => i.decode()))
+window.ready = true
+</script></body></html>

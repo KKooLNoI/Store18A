@@ -35,7 +35,7 @@ function mapVeggieProduct(row) {
     emoji: row.emoji || '🥬',
     img: row.image_url || null,
     name: row.name,
-    desc: row.description || 'ผักสดเก็บเช้าจากสวนยายศรี ปลอดสารพิษ',
+    desc: row.description || 'ผักสดเก็บเช้าจากสวนยายศรี',
     price: `${formatBaht(row.price)}${unitSuffix}`,
     numericPrice: Number(row.price || 0),
     tag: row.tag || 'ปลูกเอง',
@@ -80,7 +80,7 @@ export function useStorefrontCatalog() {
         .select('id, name, price, stock, category, section, unit, emoji, description, tag, color, spicy, image_url, is_active, show_on_storefront')
         .eq('is_active', true)
         .eq('show_on_storefront', true)
-        .in('section', ['veggie', 'menu'])
+        .in('section', ['store', 'veggie', 'menu'])
         .order('id', { ascending: true })
 
       if (cancelled || error || !data || data.length === 0) return
@@ -89,7 +89,7 @@ export function useStorefrontCatalog() {
       const menuRows = data.filter(r => r.section === 'menu')
 
       setCatalog({
-        storeProducts: [],
+        storeProducts: data.filter(r => (r.section || 'store') === 'store').map(mapStoreProduct),
         veggieList: veggieRows.length > 0 ? veggieRows.map(mapVeggieProduct) : VEGGIE_LIST,
         menuItems: menuRows.length > 0 ? menuRows.map(mapMenuProduct) : MENU_ITEMS,
         isLive: true,
