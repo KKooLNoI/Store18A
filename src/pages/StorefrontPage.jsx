@@ -10,12 +10,13 @@ import { useStorefrontCatalog } from '../hooks/useStorefrontCatalog.js'
 import { SHOP, baht, bangkokNow, nextFoodDay, shopStatus, telHref } from '../storefront/shop.js'
 import { splitPrice } from '../storefront/price.js'
 import { artFor } from '../storefront/goods.js'
+import { PHOTO_CREDITS, photoFor } from '../storefront/photos.js'
 import { useBasket } from '../storefront/useBasket.js'
-import ProductCard, { Art } from '../storefront/ProductCard.jsx'
+import ProductCard, { Picture } from '../storefront/ProductCard.jsx'
 import CartDrawer from '../storefront/CartDrawer.jsx'
 import PromoClip from '../storefront/PromoClip.jsx'
 
-/* ใช้เฉพาะรูปที่ร้านถ่ายเอง ไม่ใช้รูปสต็อก เพื่อให้ของที่เห็นตรงกับของที่ได้ */
+/* ลำดับรูป: รูปที่ร้านใส่ใน POS > รูปถ่ายใน photos.js > ภาพวาด */
 const ownPhoto = url => (url && !url.includes('images.unsplash.com') ? url : null)
 
 /* หมวดของชำในข้อมูลตัวอย่าง ส่วนหมวดจาก POS เป็นชื่อไทยอยู่แล้ว */
@@ -28,7 +29,7 @@ const toProduct = (kind, fallbackUnit) => item => ({
   name: item.name,
   desc: item.desc ?? '',
   cat: kind === 'veg' ? VEG : kind === 'food' ? FOOD : CATS[item.cat] ?? item.cat,
-  img: ownPhoto(item.img),
+  img: ownPhoto(item.img) ?? photoFor(item.name),
   art: artFor(kind, item.name),
   inStock: item.inStock !== false,
   max: item.stock > 0 ? item.stock : 99,
@@ -80,7 +81,7 @@ export default function StorefrontPage() {
   const cats = useMemo(() => {
     const first = new Map()
     products.forEach(p => { if (!first.has(p.cat)) first.set(p.cat, p) })
-    return [...first].map(([name, p]) => ({ name, art: p.art, kind: p.kind }))
+    return [...first].map(([name, p]) => ({ name, img: p.img, art: p.art, kind: p.kind }))
   }, [products])
   const basket = useBasket(products)
 
@@ -168,7 +169,7 @@ export default function StorefrontPage() {
                   {cats.map(c => (
                     <li key={c.name}>
                       <button type="button" onClick={() => go(c.name)}>
-                        <Art svg={c.art} className={`ic ${c.kind}`} />
+                        <Picture img={c.img} art={c.art} className={`ic ${c.kind}`} />
                         {c.name}
                       </button>
                     </li>
@@ -244,6 +245,17 @@ export default function StorefrontPage() {
             </div>
           </div>
           <LineQr />
+          {PHOTO_CREDITS.length ? (
+            <details className="sf-credits">
+              <summary>ที่มาของรูปสินค้า</summary>
+              <p>รูปสินค้าเป็นภาพประกอบ ของจริงอาจต่างจากรูป</p>
+              <ul>
+                {PHOTO_CREDITS.map(c => (
+                  <li key={c.page}>{c.what}: <a href={c.page} target="_blank" rel="noreferrer">{c.by}</a> (<a href={c.licurl} target="_blank" rel="noreferrer">{c.lic}</a>) ครอปและย่อขนาด</li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
           <p className="end"><span>© 2569 ร้านค้าซอย 18A และสวนยายศรี</span> <Link to="/pos">สำหรับพนักงาน</Link></p>
         </div>
       </footer>

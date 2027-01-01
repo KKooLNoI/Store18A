@@ -4,11 +4,16 @@ import { baht } from './shop.js'
 /* art เป็น SVG จากค่าคงที่ใน goods.js เท่านั้น ไม่มีข้อความจากฐานข้อมูล */
 export const Art = ({ svg, className }) => <span className={className} dangerouslySetInnerHTML={{ __html: svg }} />
 
+/* รูปสินค้า: รูปถ่ายก่อน ถ้าไม่มีจึงใช้ภาพวาด */
+export const Picture = ({ img, art, className }) => (img
+  ? <span className={`${className} ph`}><img src={img} alt="" loading="lazy" decoding="async" /></span>
+  : <Art svg={art} className={className} />)
+
 export default function ProductCard({ product: p, qty, change, foodDay, as: Name = 'h3' }) {
   return (
     <li className={`sf-card${p.inStock ? '' : ' out'}`}>
       <div className={`pic ${p.kind}`}>
-        {p.img ? <img src={p.img} alt="" loading="lazy" /> : <Art svg={p.art} className="art" />}
+        <Picture img={p.img} art={p.art} className="art" />
         <div className="act">
           <Stepper product={p} qty={qty} change={change} addLabel={p.kind === 'food' ? 'จอง' : 'ใส่ตะกร้า'} />
         </div>
