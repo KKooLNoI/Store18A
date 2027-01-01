@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import QRCode from 'qrcode'
-import { House, LayoutGrid, MapPin, MessageCircle, Search } from 'lucide-react'
+import { House, LayoutGrid, MessageCircle, Phone, Search } from 'lucide-react'
 import '@fontsource/prompt/400.css'
 import '@fontsource/prompt/500.css'
 import '@fontsource/prompt/600.css'
@@ -91,13 +91,6 @@ export default function StorefrontPage() {
     : null
   const home = !found && !cat
 
-  // เลื่อนแถบหมวดให้เห็นหมวดที่เลือก
-  const tabsRef = useRef(null)
-  useEffect(() => {
-    const bar = tabsRef.current, tab = bar?.querySelector('[aria-pressed=true]')
-    if (tab) bar.scrollLeft = tab.offsetLeft - bar.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2
-  }, [cat, home])
-
   const go = c => {
     setQuery('')
     setParams(c ? { cat: c } : {})
@@ -106,8 +99,7 @@ export default function StorefrontPage() {
   const note = c => (c === FOOD && foodDay ? `ทำเฉพาะวันอังคารและพฤหัสบดี ตอนนี้รับจองของ${foodDay.label}`
     : c === VEG ? 'สั่งเย็นนี้ ได้ของพรุ่งนี้เช้า ไม่ใช้ยาฆ่าแมลง' : null)
   const card = p => <ProductCard key={p.key} as={home ? 'h3' : 'h2'} product={p} foodDay={foodDay} onOpen={setOpenKey} />
-  const artOf = (kind, i = 0) => products.filter(p => p.kind === kind)[i]?.art ?? ''
-
+  
   return (
     <div className="sf">
       <a className="sf-skip" href="#shop">ข้ามไปที่รายการสินค้า</a>
@@ -123,42 +115,26 @@ export default function StorefrontPage() {
             <input type="search" value={query} onChange={e => setQuery(e.target.value)}
               placeholder="ค้นหาสินค้า เช่น ผักบุ้ง ไข่ไก่" aria-label="ค้นหาสินค้า" />
           </form>
-          <a className="sf-contact" href={SHOP.lineUrl} target="_blank" rel="noreferrer">
-            <MessageCircle size={24} aria-hidden="true" />ทัก LINE ร้าน
-          </a>
+          <a className="sf-contact" href={telHref(SHOP.phone)}><Phone aria-hidden="true" />โทร {SHOP.phone}</a>
+          <a className="sf-contact" href={SHOP.lineUrl} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />LINE ร้าน</a>
         </div>
       </header>
 
       <main id="shop">
         {home ? (
           <>
-            <section className="sf-promos" aria-label="แนะนำจากร้าน">
-              <div className="sf-promo green">
-                <div>
-                  <h1><span>ผักสดและของใช้ในบ้าน</span> <span>ส่งฟรีในหมู่บ้าน</span></h1>
-                  <button type="button" className="sf-btn" onClick={() => go(VEG)}>ดูผักสด</button>
-                </div>
-                <Art svg={artOf('veg')} className="a" /><Art svg={artOf('veg', 5)} className="b" />
-              </div>
-              <div className="sf-promo orange">
-                <div>
-                  <h2><span>อาหารปรุงสด</span> <span>ทุกวันอังคารและพฤหัส</span></h2>
-                  <button type="button" className="sf-btn" onClick={() => go(FOOD)}>ดูเมนู</button>
-                </div>
-                <Art svg={artOf('food')} className="c" />
-              </div>
-              <div className="sf-promo photo">
-                <img src="/garden/bed2.webp" width="900" height="943" alt="แปลงผักบุ้งในสวนยายศรี" />
-                <div>
-                  <h2><span>ผักจากสวนยายศรี</span> <span>เก็บตอนเช้า</span></h2>
-                  <a className="sf-btn" href="#clip">ดูคลิปร้าน</a>
-                </div>
-              </div>
-            </section>
-
             <div className="sf-in">
+              <section className="sf-hero">
+                <h1><span>ผักสดและของใช้ในบ้าน</span> <span>ส่งฟรีในหมู่บ้าน</span></h1>
+                <p>อยากได้อะไร โทรหาร้านหรือทัก LINE ได้เลย</p>
+                <div className="sf-row">
+                  <a className="sf-btn main" href={telHref(SHOP.phone)}><Phone aria-hidden="true" />โทรสั่งของ</a>
+                  <a className="sf-btn line" href={SHOP.lineUrl} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />ทัก LINE</a>
+                </div>
+              </section>
+
               <section id="cats" aria-labelledby="cats-title">
-                <h2 id="cats-title">หมวดสินค้า</h2>
+                <h2 id="cats-title">เลือกดูตามหมวด</h2>
                 <ul className="sf-icons">
                   {cats.map(c => (
                     <li key={c.name}>
@@ -175,12 +151,10 @@ export default function StorefrontPage() {
                 const items = inCat(c)
                 return items.length ? (
                   <section key={c} className="sf-group">
-                    <div className="sf-hd">
-                      <h2>{c}</h2>
-                      <button type="button" className="sf-text" onClick={() => go(c)} aria-label={`ดูทั้งหมด ${c}`}>ดูทั้งหมด</button>
-                    </div>
+                    <h2>{c}</h2>
                     {note(c) ? <p className="sf-sub">{note(c)}</p> : null}
-                    <ul className="sf-rail" tabIndex={0} aria-label={`${c} เลื่อนดูทางข้างได้`}>{items.map(card)}</ul>
+                    <ul className="sf-grid">{items.slice(0, 4).map(card)}</ul>
+                    <button type="button" className="sf-btn sf-all" onClick={() => go(c)}>ดู{c}ทั้งหมด ({items.length} อย่าง)</button>
                   </section>
                 ) : null
               })}
@@ -189,7 +163,7 @@ export default function StorefrontPage() {
         ) : (
           <>
             <nav className="sf-tabs" aria-label="หมวดสินค้า">
-              <div className="sf-in" ref={tabsRef}>
+              <div className="sf-in">
                 <button type="button" aria-pressed={false} onClick={() => go(null)}>หน้าแรก</button>
                 {cats.map(c => (
                   <button key={c.name} type="button" aria-pressed={cat === c.name && !found} onClick={() => go(c.name)}>{c.name}</button>
@@ -216,7 +190,7 @@ export default function StorefrontPage() {
           <div className="sf-in">
             <h2 id="how-title">วิธีสั่งซื้อ</h2>
             <ol>
-              <li><strong>ดูสินค้า</strong> เลือกของที่สนใจจากหน้าเว็บ</li>
+              <li><strong>ดูสินค้า</strong> กดที่รูปเพื่อดูใกล้ๆ</li>
               <li><strong>ทัก LINE หรือโทรหาร้าน</strong> บอกชื่อสินค้า จำนวน และที่อยู่</li>
               <li><strong>รอรับของ</strong> ร้านยืนยันแล้วส่งฟรีในหมู่บ้าน จ่ายเงินสด พร้อมเพย์ หรือสแกน QR</li>
             </ol>
@@ -258,8 +232,8 @@ export default function StorefrontPage() {
       <nav className="sf-dock" aria-label="เมนูหลัก">
         <button type="button" aria-current={home ? 'page' : undefined} onClick={() => go(null)}><House aria-hidden="true" />หน้าแรก</button>
         <button type="button" aria-current={cat && !found ? 'page' : undefined} onClick={() => go(VEG)}><LayoutGrid aria-hidden="true" />สินค้า</button>
+        <a href={telHref(SHOP.phone)}><Phone aria-hidden="true" />โทรร้าน</a>
         <a href={SHOP.lineUrl} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />LINE</a>
-        <a href="#contact"><MapPin aria-hidden="true" />ร้านเรา</a>
       </nav>
     </div>
   )
