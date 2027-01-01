@@ -15,7 +15,7 @@ h1 span{display:block}
 .say{position:absolute;z-index:2;left:50%;top:230px;width:max-content;max-width:960px;background:#fff;border-radius:60px;padding:30px 56px;font-size:84px;line-height:1.3;transform-origin:50% 120%}
 .say::after{content:"";position:absolute;left:50%;top:99%;border:solid transparent;border-width:54px 40px 0 10px;border-top-color:#fff}
 .price{position:absolute;left:0;right:0;top:1330px;text-align:center;font-size:104px;line-height:1.2}
-.price b{display:block;font-size:220px;line-height:1.1}.price small{font-size:80px;font-weight:600}
+.price b{display:block;font-size:180px;line-height:1.3}
 .week{position:absolute;left:60px;right:60px;top:660px;display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
 .week div{height:122px;border-radius:50%;display:grid;place-items:center;font-size:54px;font-weight:600;border:5px solid #12331f55}
 .week .on{background:#12331f;color:#fff;border-color:#12331f}
@@ -77,8 +77,8 @@ const mail = cast(4, ['tomato', 'corn', 'morningglory'], 330)
 const bye = cast(5, ['kale', 'tomato', 'morningglory', 'chili', 'corn'], 390)
 q(3, '.week').innerHTML = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'].map((d, i) => `<div class="${i === 1 || i === 3 ? 'on' : ''}">${d}</div>`).join('')
 const order = ['tomato', 'corn', 'morningglory'].map(id => veg.find(v => v.id === id)).filter(Boolean)
-q(4, '.chat').innerHTML = '<p>ขอสั่ง</p>' + order.map(o => `<div><span>${o.name}</span><span>${o.price} บาท</span></div>`).join('') +
-  `<div class="t"><span>รวม</span><span>${order.reduce((a, o) => a + o.price, 0)} บาท</span></div>`
+q(4, '.chat').innerHTML = '<p>ขอสั่ง</p>' + order.map(o => `<div><span>${o.name}</span><span>1 ${o.unit}</span></div>`).join('') +
+  `<div class="t"><span>ส่งฟรีในหมู่บ้าน</span></div>`
 
 window.seek = t => {
   const n = T.findLastIndex(x => t >= x), u = t - T[n]
@@ -97,7 +97,7 @@ window.seek = t => {
     put(heroes[i], 540, 1300 + (1 - inn) * 900, { ...b, sq: b.sq })
     q(2, '.say').textContent = v.quip ?? v.name
     pop(q(2, '.say'), w - .3, 'translateX(-50%)')
-    q(2, '.price').innerHTML = `${v.name}<b>${v.price}<small> บาท/${v.unit}</small></b>`
+    q(2, '.price').innerHTML = `<b>${v.name}</b>`
     pop(q(2, '.price'), w - .12)
   }
   if (n === 3) {

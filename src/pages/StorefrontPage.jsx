@@ -12,6 +12,7 @@ import { splitPrice } from '../storefront/price.js'
 import { artFor } from '../storefront/goods.js'
 import { PHOTO_CREDITS, photoFor } from '../storefront/photos.js'
 import ProductCard, { Art, Picture } from '../storefront/ProductCard.jsx'
+import ProductDialog from '../storefront/ProductDialog.jsx'
 import PromoClip from '../storefront/PromoClip.jsx'
 
 /* ลำดับรูป: รูปที่ร้านใส่ใน POS > รูปถ่ายใน photos.js > ภาพวาด */
@@ -66,6 +67,7 @@ export default function StorefrontPage() {
   const foodDay = nextFoodDay(now)
   const { veggieList, menuItems, storeProducts } = useStorefrontCatalog()
   const [query, setQuery] = useState('')
+  const [openKey, setOpenKey] = useState(null)
   // หมวดอยู่ใน URL ปุ่มย้อนกลับของมือถือจึงพากลับหน้าแรกได้เหมือนแอป
   const [params, setParams] = useSearchParams()
 
@@ -103,7 +105,7 @@ export default function StorefrontPage() {
   }
   const note = c => (c === FOOD && foodDay ? `ทำเฉพาะวันอังคารและพฤหัสบดี ตอนนี้รับจองของ${foodDay.label}`
     : c === VEG ? 'สั่งเย็นนี้ ได้ของพรุ่งนี้เช้า ไม่ใช้ยาฆ่าแมลง' : null)
-  const card = p => <ProductCard key={p.key} as={home ? 'h3' : 'h2'} product={p} foodDay={foodDay} />
+  const card = p => <ProductCard key={p.key} as={home ? 'h3' : 'h2'} product={p} foodDay={foodDay} onOpen={setOpenKey} />
   const artOf = (kind, i = 0) => products.filter(p => p.kind === kind)[i]?.art ?? ''
 
   return (
@@ -252,6 +254,7 @@ export default function StorefrontPage() {
         </div>
       </footer>
 
+      <ProductDialog product={products.find(p => p.key === openKey)} foodDay={foodDay} onClose={() => setOpenKey(null)} />
       <nav className="sf-dock" aria-label="เมนูหลัก">
         <button type="button" aria-current={home ? 'page' : undefined} onClick={() => go(null)}><House aria-hidden="true" />หน้าแรก</button>
         <button type="button" aria-current={cat && !found ? 'page' : undefined} onClick={() => go(VEG)}><LayoutGrid aria-hidden="true" />สินค้า</button>
