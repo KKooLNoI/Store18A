@@ -11,6 +11,12 @@ export const SHOP = {
   closeHour: 19,
 }
 
+/* ผักเด่นสัปดาห์นี้: ใส่ชื่อผักให้ตรงกับในร้าน เช่น 'คะน้า' หรือเว้นว่างไว้ให้เว็บหมุนเปลี่ยนเอง */
+export const FEATURED_VEG = ''
+
+/* เลขสัปดาห์ตามเวลาไทย ขึ้นสัปดาห์ใหม่ทุกวันจันทร์ */
+export const weekIndex = (date = new Date()) => Math.floor(((date.getTime() + 7 * 3600 * 1000) / 86400000 + 3) / 7)
+
 export const telHref = phone => `tel:${phone.replace(/\D/g, '')}`
 
 /* เวลาไทยเสมอ ไม่ว่าลูกค้าจะเปิดเว็บจากเขตเวลาไหน */

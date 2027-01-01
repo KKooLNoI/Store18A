@@ -179,3 +179,25 @@
 }
 .sf-hero h1 span{display:inline-block}
 .sf-credits li a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ผักเด่น เรื่องสวน เมนูจากผัก */
+.sf .sf-week{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:center;margin-top:16px;padding:18px;border:2px solid var(--green);border-radius:16px}
+.sf-week .shot{display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#e6f3e1}
+.sf-week .shot img{width:100%;height:100%;object-fit:cover}.sf-week .shot svg{display:block;width:100%;height:100%}
+.sf-week .big{font-size:2rem;font-weight:600;color:var(--green)}
+.sf-week .sf-row{margin-top:12px}.sf-week .sf-btn{flex:1 1 150px}
+.sf .sf-garden,.sf .sf-cook{padding-top:36px}
+.sf-garden ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.sf-garden img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.sf-garden figcaption{margin-top:6px;font-weight:500}
+.sf-cook details{margin-top:12px;border:2px solid var(--edge);border-radius:14px;padding:0 16px}
+.sf-cook summary{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:1.3rem;cursor:pointer;list-style:none}
+.sf-cook summary::-webkit-details-marker{display:none}
+.sf-cook summary::after{content:"ดูวิธีทำ";font-size:1rem;font-weight:500;color:var(--green);white-space:nowrap}
+.sf-cook details[open] summary::after{content:"ปิด"}
+.sf-cook ol{list-style:decimal;padding-left:28px;display:grid;gap:8px}
+.sf-cook details .sf-btn{margin:16px 0}
+@media (max-width:640px){
+  .sf .sf-week{grid-template-columns:1fr}.sf-week .shot{aspect-ratio:4/3}
+  .sf-garden ul{grid-template-columns:1fr}
+}
