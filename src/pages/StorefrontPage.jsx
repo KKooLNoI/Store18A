@@ -1,21 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import QRCode from 'qrcode'
-import { House, LayoutGrid, MapPin, MessageCircle, Search, ShoppingCart } from 'lucide-react'
+import { House, LayoutGrid, MapPin, MessageCircle, Search } from 'lucide-react'
 import '@fontsource/prompt/400.css'
 import '@fontsource/prompt/500.css'
 import '@fontsource/prompt/600.css'
 import '../storefront/storefront.css'
 import { useStorefrontCatalog } from '../hooks/useStorefrontCatalog.js'
-import { SHOP, baht, bangkokNow, nextFoodDay, shopStatus, telHref } from '../storefront/shop.js'
+import { SHOP, bangkokNow, nextFoodDay, shopStatus, telHref } from '../storefront/shop.js'
 import { splitPrice } from '../storefront/price.js'
 import { artFor } from '../storefront/goods.js'
-import { useBasket } from '../storefront/useBasket.js'
-import ProductCard, { Art } from '../storefront/ProductCard.jsx'
-import CartDrawer from '../storefront/CartDrawer.jsx'
+import { PHOTO_CREDITS, photoFor } from '../storefront/photos.js'
+import ProductCard, { Art, Picture } from '../storefront/ProductCard.jsx'
 import PromoClip from '../storefront/PromoClip.jsx'
 
-/* ใช้เฉพาะรูปที่ร้านถ่ายเอง ไม่ใช้รูปสต็อก เพื่อให้ของที่เห็นตรงกับของที่ได้ */
+/* ลำดับรูป: รูปที่ร้านใส่ใน POS > รูปถ่ายใน photos.js > ภาพวาด */
 const ownPhoto = url => (url && !url.includes('images.unsplash.com') ? url : null)
 
 /* หมวดของชำในข้อมูลตัวอย่าง ส่วนหมวดจาก POS เป็นชื่อไทยอยู่แล้ว */
@@ -28,10 +27,9 @@ const toProduct = (kind, fallbackUnit) => item => ({
   name: item.name,
   desc: item.desc ?? '',
   cat: kind === 'veg' ? VEG : kind === 'food' ? FOOD : CATS[item.cat] ?? item.cat,
-  img: ownPhoto(item.img),
+  img: ownPhoto(item.img) ?? photoFor(item.name),
   art: artFor(kind, item.name),
   inStock: item.inStock !== false,
-  max: item.stock > 0 ? item.stock : 99,
   ...splitPrice(item, item.unit || fallbackUnit),
 })
 
@@ -67,7 +65,6 @@ export default function StorefrontPage() {
   const status = shopStatus(now)
   const foodDay = nextFoodDay(now)
   const { veggieList, menuItems, storeProducts } = useStorefrontCatalog()
-  const [cartOpen, setCartOpen] = useState(false)
   const [query, setQuery] = useState('')
   // หมวดอยู่ใน URL ปุ่มย้อนกลับของมือถือจึงพากลับหน้าแรกได้เหมือนแอป
   const [params, setParams] = useSearchParams()
@@ -80,9 +77,8 @@ export default function StorefrontPage() {
   const cats = useMemo(() => {
     const first = new Map()
     products.forEach(p => { if (!first.has(p.cat)) first.set(p.cat, p) })
-    return [...first].map(([name, p]) => ({ name, art: p.art, kind: p.kind }))
+    return [...first].map(([name, p]) => ({ name, img: p.img, art: p.art, kind: p.kind }))
   }, [products])
-  const basket = useBasket(products)
 
   const inCat = c => products.filter(p => (c === STORE ? p.kind === 'store' : p.cat === c))
   const asked = params.get('cat')
@@ -107,7 +103,7 @@ export default function StorefrontPage() {
   }
   const note = c => (c === FOOD && foodDay ? `ทำเฉพาะวันอังคารและพฤหัสบดี ตอนนี้รับจองของ${foodDay.label}`
     : c === VEG ? 'สั่งเย็นนี้ ได้ของพรุ่งนี้เช้า ไม่ใช้ยาฆ่าแมลง' : null)
-  const card = p => <ProductCard key={p.key} as={home ? 'h3' : 'h2'} product={p} qty={basket.qtyOf(p.key)} change={basket.change} foodDay={foodDay} />
+  const card = p => <ProductCard key={p.key} as={home ? 'h3' : 'h2'} product={p} foodDay={foodDay} />
   const artOf = (kind, i = 0) => products.filter(p => p.kind === kind)[i]?.art ?? ''
 
   return (
@@ -125,12 +121,9 @@ export default function StorefrontPage() {
             <input type="search" value={query} onChange={e => setQuery(e.target.value)}
               placeholder="ค้นหาสินค้า เช่น ผักบุ้ง ไข่ไก่" aria-label="ค้นหาสินค้า" />
           </form>
-          <button type="button" className="sf-cart" onClick={() => setCartOpen(true)}
-            aria-label={`ตะกร้า มี ${basket.count} ชิ้น`}>
-            <ShoppingCart size={24} aria-hidden="true" />
-            <span>{basket.count ? `${baht(basket.total)} บาท` : 'ตะกร้า'}</span>
-            {basket.count ? <b className="n">{basket.count}</b> : null}
-          </button>
+          <a className="sf-contact" href={SHOP.lineUrl} target="_blank" rel="noreferrer">
+            <MessageCircle size={24} aria-hidden="true" />ทัก LINE ร้าน
+          </a>
         </div>
       </header>
 
@@ -148,7 +141,7 @@ export default function StorefrontPage() {
               <div className="sf-promo orange">
                 <div>
                   <h2><span>อาหารปรุงสด</span> <span>ทุกวันอังคารและพฤหัส</span></h2>
-                  <button type="button" className="sf-btn" onClick={() => go(FOOD)}>จองเมนู</button>
+                  <button type="button" className="sf-btn" onClick={() => go(FOOD)}>ดูเมนู</button>
                 </div>
                 <Art svg={artOf('food')} className="c" />
               </div>
@@ -168,7 +161,7 @@ export default function StorefrontPage() {
                   {cats.map(c => (
                     <li key={c.name}>
                       <button type="button" onClick={() => go(c.name)}>
-                        <Art svg={c.art} className={`ic ${c.kind}`} />
+                        <Picture img={c.img} art={c.art} className={`ic ${c.kind}`} />
                         {c.name}
                       </button>
                     </li>
@@ -221,8 +214,8 @@ export default function StorefrontPage() {
           <div className="sf-in">
             <h2 id="how-title">วิธีสั่งซื้อ</h2>
             <ol>
-              <li><strong>เลือกสินค้า</strong> กด + ที่สินค้าที่ต้องการ</li>
-              <li><strong>ส่งออเดอร์ทาง LINE</strong> เว็บคัดลอกรายการให้ นำไปวางในแชตร้าน</li>
+              <li><strong>ดูสินค้า</strong> เลือกของที่สนใจจากหน้าเว็บ</li>
+              <li><strong>ทัก LINE หรือโทรหาร้าน</strong> บอกชื่อสินค้า จำนวน และที่อยู่</li>
               <li><strong>รอรับของ</strong> ร้านยืนยันแล้วส่งฟรีในหมู่บ้าน จ่ายเงินสด พร้อมเพย์ หรือสแกน QR</li>
             </ol>
           </div>
@@ -244,21 +237,27 @@ export default function StorefrontPage() {
             </div>
           </div>
           <LineQr />
+          {PHOTO_CREDITS.length ? (
+            <details className="sf-credits">
+              <summary>ที่มาของรูปสินค้า</summary>
+              <p>รูปสินค้าเป็นภาพประกอบ ของจริงอาจต่างจากรูป</p>
+              <ul>
+                {PHOTO_CREDITS.map(c => (
+                  <li key={c.page}>{c.what}: <a href={c.page} target="_blank" rel="noreferrer">{c.by}</a> (<a href={c.licurl} target="_blank" rel="noreferrer">{c.lic}</a>) ครอปและย่อขนาด</li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
           <p className="end"><span>© 2569 ร้านค้าซอย 18A และสวนยายศรี</span> <Link to="/pos">สำหรับพนักงาน</Link></p>
         </div>
       </footer>
 
-      <p className="sf-sr" role="status">{basket.count ? `ในตะกร้ามี ${basket.count} ชิ้น รวม ${baht(basket.total)} บาท` : ''}</p>
       <nav className="sf-dock" aria-label="เมนูหลัก">
         <button type="button" aria-current={home ? 'page' : undefined} onClick={() => go(null)}><House aria-hidden="true" />หน้าแรก</button>
         <button type="button" aria-current={cat && !found ? 'page' : undefined} onClick={() => go(VEG)}><LayoutGrid aria-hidden="true" />สินค้า</button>
-        <button type="button" onClick={() => setCartOpen(true)} aria-label={`ตะกร้า มี ${basket.count} ชิ้น`}>
-          <ShoppingCart aria-hidden="true" />ตะกร้า{basket.count ? <b className="n">{basket.count}</b> : null}
-        </button>
         <a href={SHOP.lineUrl} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />LINE</a>
         <a href="#contact"><MapPin aria-hidden="true" />ร้านเรา</a>
       </nav>
-      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} basket={basket} foodDay={foodDay} />
     </div>
   )
 }
