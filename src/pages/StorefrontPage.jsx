@@ -12,7 +12,7 @@ import { splitPrice } from '../storefront/price.js'
 import { artFor } from '../storefront/goods.js'
 import { PHOTO_CREDITS, photoFor } from '../storefront/photos.js'
 import { useBasket } from '../storefront/useBasket.js'
-import ProductCard, { Picture } from '../storefront/ProductCard.jsx'
+import ProductCard, { Art, Picture } from '../storefront/ProductCard.jsx'
 import CartDrawer from '../storefront/CartDrawer.jsx'
 import PromoClip from '../storefront/PromoClip.jsx'
 
