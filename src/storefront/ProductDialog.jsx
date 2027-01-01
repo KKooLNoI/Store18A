@@ -28,13 +28,13 @@ export default function ProductDialog({ product: p, foodDay, onClose }) {
       onClick={e => { if (e.target === e.currentTarget) onClose() }}>
       {p ? (
         <div className="in">
-          <button type="button" className="x" onClick={onClose} aria-label="ปิด"><X aria-hidden="true" /></button>
+          <button type="button" className="x" onClick={onClose} ><X aria-hidden="true" />ปิด</button>
           <div className="stage" onPointerMove={tilt} onPointerDown={tilt} onPointerLeave={rest} onPointerUp={rest} onPointerCancel={rest}>
             <div key={p.key} className={`tile ${p.kind}`}>
               <Picture img={p.img} art={p.art} className="art" />
             </div>
           </div>
-          <p className="hint">แตะแล้วลากที่รูปเพื่อหมุนดู</p>
+          <p className="hint">ลากนิ้วบนรูปเพื่อหมุนดู</p>
           <h2 id="pop-title">{p.name}</h2>
           <p className="meta">{p.cat} · {unitText(p, foodDay)}</p>
           {p.desc ? <p>{p.desc}</p> : null}
