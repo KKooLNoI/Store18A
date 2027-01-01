@@ -48,10 +48,12 @@ export function orderMessage({ lines, total, foodDay, name, address, note }) {
   const row = l => `- ${l.name} x${l.qty} (${l.unit}) = ${baht(l.price * l.qty)} บาท`
   const veg = lines.filter(l => l.kind === 'veg')
   const food = lines.filter(l => l.kind === 'food')
+  const store = lines.filter(l => l.kind === 'store')
   return [
     'สวัสดีค่ะ/ครับ ขอสั่งของจากเว็บร้านค้าซอย 18A',
     veg.length ? `\nผักสด\n${veg.map(row).join('\n')}` : '',
     food.length ? `\nอาหาร (รับวัน${foodDay?.full ?? 'อังคาร/พฤหัสบดี'})\n${food.map(row).join('\n')}` : '',
+    store.length ? `\nของชำ\n${store.map(row).join('\n')}` : '',
     `\nรวม ${baht(total)} บาท`,
     name && `ชื่อ: ${name}`,
     address && `ส่งที่: ${address}`,

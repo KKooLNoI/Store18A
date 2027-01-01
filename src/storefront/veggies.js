@@ -1,4 +1,4 @@
-/* แก๊งผักยายศรี: ตัวละครแบบแบนวาดด้วย SVG ใช้ร่วมกันทั้งเว็บ คลิป และรูปแชร์
+/* แก๊งผักยายศรี: ตัวละครแบบแบนวาดด้วย SVG ใช้ในคลิปโปรโมท ส่วนหน้าเว็บใช้แบบไม่มีหน้า (plain)
    ลำตัวคือก้านผัก ใบคือทรงผม แล้วตัดขอบขาวเหมือนสติกเกอร์ */
 const INK = '#12331f'
 
@@ -24,8 +24,8 @@ const MOUTH = {
   o: (x, y) => `<ellipse cx="${x}" cy="${y + 4}" rx="4.5" ry="6" fill="${INK}"/>`,
 }
 const face = (x, y, eyes, mouth, cheek = '#ff8f7d') =>
-  `<ellipse cx="${x - 24}" cy="${y + 11}" rx="6" ry="4" fill="${cheek}"/><ellipse cx="${x + 24}" cy="${y + 11}" rx="6" ry="4" fill="${cheek}"/>` +
-  EYES[eyes](x, y) + MOUTH[mouth](x, y + 12)
+  `<g class="f"><ellipse cx="${x - 24}" cy="${y + 11}" rx="6" ry="4" fill="${cheek}"/><ellipse cx="${x + 24}" cy="${y + 11}" rx="6" ry="4" fill="${cheek}"/>` +
+  EYES[eyes](x, y) + MOUTH[mouth](x, y + 12) + '</g>'
 
 const legs = (x = 100, y = 190) => line(`M${x - 13} ${y}v22h-8M${x + 13} ${y}v22h8`)
 const stems = (fill, dark, top = 104, half = 33) =>
@@ -93,8 +93,12 @@ const CAST = {
 
 export const VEGGIE_IDS = Object.keys(CAST)
 
-export function veggieSvg(id) {
+/* plain = ภาพผักเฉยๆ สำหรับการ์ดสินค้า ไม่มีหน้า แขนขา และขอบขาว */
+export function veggieSvg(id, plain = false) {
   const c = CAST[id] ?? CAST.basil
+  if (plain) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 2 204 204" aria-hidden="true" focusable="false">${c.body}${c.top.replace(/<g class="f">.*?<\/g>/, '')}</svg>`
+  }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -4 212 226" aria-hidden="true" focusable="false">` +
     `<g class="cut" stroke="#fff" stroke-width="13" stroke-linejoin="round">${c.body}</g>${c.limbs}${c.body}${c.top}</svg>`
 }

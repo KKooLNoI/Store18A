@@ -17,10 +17,10 @@ export default function PromoClip() {
     <section className="sf-clip" id="clip" aria-labelledby="clip-title">
       <div className="sf-in">
         <div>
-          <h2 id="clip-title">ดูแก๊งผักใน 20 วิ</h2>
-          <p>ถูกใจก็ส่งต่อให้เพื่อนบ้าน หรือโหลดไปลงสตอรี่ได้เลย</p>
+          <h2 id="clip-title">รู้จักร้านเราใน 20 วินาที</h2>
+          <p>แชร์ให้เพื่อนบ้าน หรือโหลดคลิปไปลงต่อได้เลย</p>
           <div className="sf-row">
-            <button type="button" className="sf-btn yellow" onClick={share}>แชร์ร้านนี้</button>
+            <button type="button" className="sf-btn main" onClick={share}>แชร์ร้านนี้</button>
             <a className="sf-btn ghost" href="/promo/store18a.mp4" download="store18a.mp4">โหลดคลิป</a>
           </div>
           <p role="status" className="sf-status">{msg}</p>

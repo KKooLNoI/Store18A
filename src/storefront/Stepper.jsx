@@ -4,7 +4,7 @@ export default function Stepper({ product, qty, change, addLabel = 'ใส่ต
     return (
       <button type="button" className="sf-add" onClick={() => change(product, 1)}
         aria-label={`${addLabel} ${product.name}`}>
-        {addLabel}
+        +
       </button>
     )
   }

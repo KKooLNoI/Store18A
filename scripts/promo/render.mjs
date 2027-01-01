@@ -55,6 +55,7 @@ const outDir = join(root, 'public/promo')
 try {
   const og = await page({ width: 1200, height: 630 }, 'og.html')
   await og.screenshot({ path: join(root, 'public/og.jpg'), type: 'jpeg', quality: 88 })
+  if (process.env.ONLY === 'og') process.exit(0) // ONLY=og สร้างแค่รูปแชร์
   // PREVIEW=<โฟลเดอร์> เรนเดอร์แค่วินาทีละเฟรมไว้ดูก่อน
   const list = process.env.PREVIEW
     ? Array.from({ length: SECONDS }, (_, i) => i * FPS + 24)

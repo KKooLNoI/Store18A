@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Stepper from './Stepper.jsx'
-import Veggie from './Veggie.jsx'
 import { SHOP, baht, copyText, lineOrderUrl, orderMessage, telHref } from './shop.js'
 
-/* ออเดอร์ที่เขียนตัวเองเป็นบับเบิลแชต: จอใหญ่อยู่ข้างหน้าเว็บ จอเล็กอยู่ใน OrderDialog */
-export default function OrderDraft({ basket, foodDay, titleId, onClose }) {
+function Cart({ basket, foodDay, titleId, onClose }) {
   const [form, setForm] = useState({ name: '', address: '', note: '' })
   const [sent, setSent] = useState(null) // null | 'copied' | 'manual' | 'prefilled'
   const sentRef = useRef(null)
@@ -30,19 +28,18 @@ export default function OrderDraft({ basket, foodDay, titleId, onClose }) {
   return (
     <div className="sf-draft">
       <div className="sf-draft-hd">
-        <h2 id={titleId}>ออเดอร์ของคุณ</h2>
-        {onClose ? <button type="button" className="sf-text" onClick={onClose}>ปิด</button> : null}
+        <h2 id={titleId}>ตะกร้าสินค้า</h2>
+        <button type="button" className="sf-text" onClick={onClose}>ปิด</button>
       </div>
 
       {lines.length === 0 ? (
         <div className="sf-empty">
-          <Veggie id="egg" />
-          <p>ยังว่างอยู่เลย กด “เอา” ที่ผักตัวที่ชอบ แล้วข้อความสั่งของจะเขียนให้เองตรงนี้</p>
+          <p>ยังไม่มีสินค้าในตะกร้า</p>
+          <button type="button" className="sf-btn line" onClick={onClose}>เลือกสินค้า</button>
         </div>
       ) : (
         <>
-          <div className="sf-bubble">
-            <p>สวัสดีค่ะ/ครับ ขอสั่ง</p>
+          <div className="sf-lines">
             <ul>
               {lines.map(l => (
                 <li key={l.key}>
@@ -54,7 +51,7 @@ export default function OrderDraft({ basket, foodDay, titleId, onClose }) {
                 </li>
               ))}
             </ul>
-            <p className="sf-total"><span>รวม</span><strong>{baht(total)} บาท</strong></p>
+            <p className="sf-total"><span>รวม (ส่งฟรีในหมู่บ้าน)</span><strong>{baht(total)} บาท</strong></p>
           </div>
 
           <div className="sf-fields">
@@ -81,7 +78,7 @@ export default function OrderDraft({ basket, foodDay, titleId, onClose }) {
           </div>
           <div className="sf-draft-ft">
             <a href={telHref(SHOP.phone)}>โทรสั่ง {SHOP.phone}</a>
-            <button type="button" className="sf-text" onClick={basket.clear}>ล้างออเดอร์</button>
+            <button type="button" className="sf-text" onClick={basket.clear}>ล้างตะกร้า</button>
           </div>
         </>
       )}
@@ -89,7 +86,7 @@ export default function OrderDraft({ basket, foodDay, titleId, onClose }) {
   )
 }
 
-export function OrderDialog({ open, onClose, ...props }) {
+export default function CartDrawer({ open, onClose, ...props }) {
   const ref = useRef(null)
   useEffect(() => {
     const d = ref.current
@@ -99,7 +96,7 @@ export function OrderDialog({ open, onClose, ...props }) {
   return (
     <dialog ref={ref} className="sf-dialog" onClose={onClose} aria-labelledby="dialog-title"
       onClick={e => { if (e.target === ref.current) onClose() }}>
-      <OrderDraft {...props} titleId="dialog-title" onClose={onClose} />
+      <Cart {...props} titleId="dialog-title" onClose={onClose} />
     </dialog>
   )
 }
